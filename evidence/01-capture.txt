@@ -1,0 +1,10 @@
+$ python3 -m vibrec validate --config examples/demo.json
+config=examples/demo.json   run=demo-01   checksum=OK
+source=synthetic-01   samples=96   rate=128 Hz
+$ python3 -m vibrec run --config examples/demo.json --pause-before-link
+config=examples/demo.json   run=demo-01   checksum=OK
+run=demo-01   state=queued   source=synthetic-01
+interval=[24,56)   trigger=40 (scheduled)   payload=256 B
+receiver=0 units / 0 unique B   ACK=no
+database=runs/demo-01/run.sqlite3
+$

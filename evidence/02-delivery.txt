@@ -1,0 +1,12 @@
+$ python3 -m vibrec resume --run-id demo-01
+run=demo-01   state=delivered   source=synthetic-01
+interval=[24,56)   trigger=40 (scheduled)   payload=256 B
+receiver=4 units / 256 unique B   ACK=yes
+database=runs/demo-01/run.sqlite3
+$ python3 -m vibrec export --run-id demo-01
+run=demo-01   state=delivered   source=synthetic-01
+interval=[24,56)   trigger=40 (scheduled)   payload=256 B
+receiver=4 units / 256 unique B   ACK=yes
+report=runs/demo-01/receipt.json
+database=runs/demo-01/run.sqlite3
+$

@@ -1,0 +1,19 @@
+{
+  "ack": true,
+  "end_idx": 56,
+  "payload_bytes": 256,
+  "provenance": "scheduled",
+  "receiver_sha256": "8e031e30c85021783e0c89cca10c9defd2b0d5572dd55933ddfcc964c1e625e0",
+  "record_id": "rec-001",
+  "run_id": "demo-01",
+  "sampling_hz": 128,
+  "schema_version": 1,
+  "sha256": "8e031e30c85021783e0c89cca10c9defd2b0d5572dd55933ddfcc964c1e625e0",
+  "source_id": "synthetic-01",
+  "start_idx": 24,
+  "state": "delivered",
+  "status": "complete",
+  "trigger_idx": 40,
+  "unique_bytes": 256,
+  "units_received": 4
+}

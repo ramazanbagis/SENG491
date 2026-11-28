@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "run_id": "demo-01",
+  "manifest": "manifest.json",
+  "policy": "event",
+  "link": "zero-loss",
+  "seed": 17,
+  "trigger_idx": 40,
+  "pre_samples": 16,
+  "post_samples": 16,
+  "queue_budget_bytes": 1024,
+  "unit_bytes": 64
+}

@@ -1,0 +1,12 @@
+{
+  "source_id": "synthetic-01",
+  "path": "fixture.csv",
+  "channel": "drive_end",
+  "units": "g",
+  "sampling_hz": 128,
+  "sample_count": 96,
+  "condition": "synthetic",
+  "split": "fixture",
+  "group_id": "fixture-01",
+  "sha256": "374d0f6171440d1db52e97d90045bee8ba5239f36385c0ac24dfd675f24ae7cb"
+}
