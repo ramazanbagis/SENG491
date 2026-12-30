@@ -1,0 +1,6 @@
+﻿method;budget_B;targets;selected;target_hits;records;payload_B;bytes_per_record
+Separate FIFO;576000;AG;ABC;1;3;576000;192000
+Shared FIFO;576000;AG;ABCD;1;4;504000;126000
+Rule + Cost;576000;AG;AGFE;2;4;552000;138000
+Max Records;576000;AG;BCDEF;0;5;576000;115200
+Target First (reference);576000;AG;AEFG;2;4;552000;138000

@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'">
+<title>Vibra 08 • MVP · Alarm Lab</title>
+<style>:root{--bg:#f4f6fa;--ink:#14243e;--dim:#536581;--line:#dce3ed;--blue:#194ada;--sky:#eaf0ff;--navy:#10223f;--teal:#087864;--mint:#e0f6ef;--amber:#a44015;--peach:#fff1e5;--gray:#f3f6fa;--violet:#7047b6;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.52vw,36px);letter-spacing:-1.1px;line-height:1.18;font-weight:710;margin:11px 0 8px}h2{font-size:17px;letter-spacing:-.33px;line-height:1.32}h3{font-size:14px;line-height:1.36}p{color:var(--dim);font-size:13.5px}.intro{font-size:15px;line-height:1.55;margin-bottom:20px;max-width:870px}strong,b{font-weight:640}
+button,select,textarea,input{font:inherit;color:inherit}button,summary,select,input[type=range]{cursor:pointer}
+button,select,textarea,input{background:#fff;border:1px solid #ccd6e5;border-radius:9px;padding:9px 13px;max-width:100%}
+button,select{font-size:13px;font-weight:570}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:background .17s,color .17s,border-color .17s,box-shadow .17s}
+button:hover,select:hover{background:#f2f6ff;border-color:#9eb4f3;color:var(--blue)}button:disabled{opacity:.46;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #8baaff;outline-offset:2px}
+svg{display:block;flex:none}
+.primary,.primary:active{background:var(--blue);color:white;padding:12px 19px;border-color:transparent;box-shadow:0 2px 5px #2142a729;font-size:14px}.primary:hover{background:#113cbf;color:#fff}
+.plain,.link{background:none;border-color:transparent;color:var(--dim);padding:7px 9px}.link{color:var(--blue);padding:4px 1px;font-weight:610}
+.plain:hover,.link:hover{background:#e6ecfa;border-color:transparent}.link:hover{text-decoration:underline;background:none}
+.row,.tools,.brand,.synthetic,.top,.pair,.segments,.step,.strip,.explain,.badge,.keys,.chips,.innerline,.tick,.resultTitle,.stepTop,.pill,.chartKey,.tablebtn,.kpis{display:flex;align-items:center;gap:10px}.row{justify-content:space-between}
+.shell{width:min(1320px,94%);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}header .shell{height:70px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.8px}.brand span{color:var(--blue);margin-left:-7px;font-weight:600}.brand small{border-left:1px solid var(--line);padding-left:15px;margin-left:6px;font-size:14px;font-weight:530;letter-spacing:-.15px;color:var(--dim)}
+#tour{color:var(--blue);background:#f0f4ff;border-color:#d6e1ff;min-width:153px}
+#tour.active{color:#fff;background:var(--blue)}
+.frame{display:grid;grid-template-columns:226px minmax(0,1fr);gap:clamp(24px,3.5vw,56px);padding-top:32px;padding-bottom:40px}
+aside{min-width:0;align-self:start;position:sticky;top:20px;padding:6px 0}
+.stepTop,.source label,.top,.eyelabel{font-size:11px;letter-spacing:1.25px;font-weight:700;color:var(--dim)}.stepTop small{font-size:inherit}.stepTop span{font-size:12px;letter-spacing:0}
+.progress{height:4px;border-radius:7px;background:#dce4f1;overflow:hidden;margin:11px 0 19px}.progress div{height:100%;background:var(--blue);transition:width .5s}
+nav{display:grid;gap:5px}
+.step{border-radius:11px;padding:12px 10px;text-align:left;justify-content:flex-start;white-space:normal;gap:11px;border:1px solid transparent;background:none}
+.step:hover{border-color:#d5e0f9;background:#ecf1fd}
+.step .num{width:30px;height:30px;display:grid;place-items:center;flex:none;background:#fff;border-radius:50%;font-size:12px;border:1px solid var(--line);color:var(--dim)}
+.step b{font-size:13.6px;color:#304362;display:block;letter-spacing:-.1px}
+.step small{color:var(--dim);font-size:12px;font-weight:420;display:block;margin-top:2px}
+.step.active{background:#e6edff;border-color:#d3dffd}.step.active b,.step.active small{color:#163eb3}.step.active .num{background:var(--blue);color:white;border-color:var(--blue)}
+.step.done .num{color:var(--teal);background:#d9f1e9;border-color:#cfebe3}
+.source{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}.source select{width:100%;margin:7px 0 8px;padding:9px 7px}.source p{font-size:12.5px;margin-bottom:4px}.source .link{font-size:12.5px}.reset{margin:13px 0 0 -8px;font-size:12px}
+main{min-width:0}#chapter{color:var(--blue);letter-spacing:1.15px}.synthetic{gap:6px;font-weight:550;color:#825021;font-size:11.5px;letter-spacing:0;border-radius:16px;background:#fff2df;padding:4px 10px}.synthetic b{width:6px;height:6px;border-radius:100%;background:#c77a2c}
+#stage{min-width:0}
+.enter{animation:appear .35s ease-out both}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.panel,.spectrum,.verdict{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 2px 4px #263c6c04}
+.pad{padding:20px 23px}.space{margin-top:15px}.barhead{padding:17px 21px;gap:12px}.barhead p{margin-top:4px}
+.go{margin-top:19px;gap:10px}.go button{min-height:43px}.go #back{margin-left:-8px}.go #next{margin-left:auto}
+.spectrum{background:linear-gradient(132deg,#102a49,#101e38 76%);color:#f1f7ff;border-color:transparent;padding:19px 22px 0}
+.spectrum h2{font-size:16px}.spectrum .dim,.spectrum small{color:#aabfd9}.spectrum button.dark{background:#1d3755;border:1px solid #365271;color:#edf6ff;padding:7px 11px}
+.spectrum button.dark:hover{background:#244665}.chartKey{gap:16px;font-size:12px;color:#c1d3eb;flex-wrap:wrap}.chartKey b{font:12px var(--mono);color:#89ead8}
+.chart{height:clamp(190px,28vh,278px);position:relative;margin:14px 0 0}
+canvas{display:block;width:100%;height:100%;cursor:crosshair}
+#markers{position:absolute;inset:0 10px 22px 36px;pointer-events:none}
+.pin{position:absolute;top:0;pointer-events:auto;transform:translateX(-50%);width:23px;height:23px;padding:0;border:1px solid #9d6d54;color:#ffc08e;background:#433432;font:600 12px var(--mono);border-radius:6px}
+.pin.active,.pin:hover{color:#261707;background:#ffc48e;border-color:#ffc48e}
+#cursor{position:absolute;top:24px;bottom:23px;border-left:1px solid #e6f4ff;pointer-events:none}
+.wavefoot{padding:11px 0 15px;color:#b6c9e0;font-size:12px;flex-wrap:wrap}.legend{display:inline-flex;align-items:center;gap:6px}.legend:before{content:'';width:11px;height:3px;background:#52e7d5;border-radius:3px}.legend.impulse:before{background:#ffaf74}.legend.point:before{width:7px;height:7px;border-radius:50%;background:#ffc48e}.wavefoot .link{color:#c4ddff;font-size:12px}
+.kpis{align-items:stretch;gap:0}.kpi{flex:1;padding:15px 20px;min-width:0}.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi b{display:block;font-size:23px;line-height:1.3;letter-spacing:-.6px;margin-top:2px}.kpi small,.mini{font-size:12px;color:var(--dim)}.kpi .mini{margin-top:3px}
+.explain{border-radius:12px;padding:14px 17px;margin-top:15px;align-items:flex-start;background:#e7edfb;color:#183879;gap:11px}
+.explain p{font-size:13.6px;color:#284578;line-height:1.58}.explain svg{margin-top:2px}.explain .link{padding:0 3px}
+.pair{align-items:stretch;gap:14px}.pair>div{min-width:0;flex:1}
+.mint{color:var(--teal)}.blue{color:var(--blue)}.amount{font-size:25px;font-weight:680;letter-spacing:-.6px;margin:5px 0}
+.pill{display:inline-flex;justify-content:center;font-weight:620;font-size:12px;gap:6px;color:var(--blue);background:var(--sky);border-radius:6px;padding:3px 8px}
+.pill.ok{color:var(--teal);background:var(--mint)}.pill.meh{color:var(--amber);background:var(--peach)}
+.tape{position:relative;margin:14px 0}.tape .row{font-size:12.5px;margin:0 0 4px}.track{position:relative;height:28px;background:var(--gray);border-radius:7px;overflow:hidden}
+.track i{position:absolute;top:0;height:100%;background:#557fe6;border-radius:3px;transform-origin:left;animation:grow .62s ease both}
+.track .share{background:#0d9680;animation-delay:.24s}.tape:last-child .track i{animation-delay:.65s}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.keys{flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--dim)}.keys span{display:inline-flex;gap:6px;align-items:center}.keys i{width:10px;height:10px;display:block;border-radius:3px;background:#557fe6}.keys .green{background:#0d9680}
+.versus{padding-top:12px;margin-top:10px;border-top:1px solid var(--line)}
+.bigline{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:13px}.bigline>span{width:118px;flex:none}.bigline b{width:91px;text-align:right}
+.rail{background:#eaf0f8;border-radius:5px;flex:1;height:13px;overflow:hidden}.rail i{height:100%;display:block;transform-origin:left;animation:grow .66s cubic-bezier(.2,.8,.2,1) both;background:var(--fill,#527bea);border-radius:4px}
+.under{padding:14px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);background:#fafbfd}.under b{color:var(--ink)}
+.under p{margin-top:6px}
+.callout{border-left:3px solid #406bde;padding:4px 0 4px 15px;margin:12px 0;font-size:17px;line-height:1.5;letter-spacing:-.2px}
+.raghead{display:flex;gap:8px;align-items:center;margin-bottom:8px}.raghead b{font-size:15px}
+.ragcol{border-top:4px solid #a2b3cc}.ragcol.selected{border-color:#11987c}.ragcol.selected .raghead{color:var(--teal)}
+.ragcol p+p,.pad p+p{margin-top:6px}.retrieved{background:#ecf8f3;border-radius:9px;padding:11px 13px;margin-top:10px;font-size:13px;line-height:1.52;color:#17493c;animation:appear .5s .15s both}
+.ragcol .mutebox{margin-top:10px;border-radius:9px;padding:11px 13px;background:var(--gray);color:#475f7c;font-size:13px}
+.chips{gap:6px;flex-wrap:wrap}.chip,.chipbtn{padding:0;display:inline-grid;place-items:center;height:26px;width:26px;font:620 12px var(--mono);border-radius:6px;background:var(--sky);color:var(--blue);border:1px solid #d2e0ff}.chip.match,.chipbtn.selected{color:#fff;background:var(--teal);border-color:var(--teal)}
+.chip.missed{background:var(--peach);color:#ab4f24;border:1px dashed #cb7b56}.chip.neutral{background:#f1f4f9;color:#8391a7;border-color:#e7ecf3}
+.chipbtn.wide{display:flex;width:auto;min-width:50px;padding:7px 10px;height:auto;gap:7px;font-size:13px}
+.budget{padding:14px 20px;background:white}.budget .row{flex-wrap:wrap}.budget output{font-size:19px;font-weight:700;color:var(--blue)}
+.budget input{display:block;width:100%;height:5px;accent-color:var(--blue);padding:0;margin:13px 0}.tick{font-size:11px;color:var(--dim);justify-content:space-between}
+.segments{padding:4px;gap:2px;background:#edf1f8;border-radius:10px;max-width:100%;overflow:auto}
+.segments button{font-size:12px;padding:6px 10px;background:transparent;border:1px solid transparent;color:#546781;border-radius:7px}.segments .selected{background:white;box-shadow:0 1px 4px #27427d1f;color:var(--blue)}
+.mrow{width:100%;display:grid;grid-template-columns:minmax(130px,1.1fr) 2fr minmax(70px,.55fr) 200px 13px;align-items:center;gap:14px;border:0;border-top:1px solid #e8edf5;border-radius:0;padding:13px 21px;text-align:left;font-size:13px;white-space:normal}
+.mrow .rail{height:19px}.mrow .chips{gap:3px;flex-wrap:nowrap}.mrow .chip{height:23px;width:22px;font-size:11.5px}
+.mrow .unit{font-size:15px;letter-spacing:-.2px;font-weight:650}.mrow:hover{background:#f6f9ff}
+#bars .mrow:last-child{padding-bottom:16px}.hint{font-size:12.5px;color:var(--dim);font-weight:420}
+.verdict{display:grid;grid-template-columns:1fr 1fr;background:var(--navy);color:white;padding:22px 0}.verdict>div{padding:0 23px}.verdict>div+div{border-left:1px solid #41516c}.verdict h3{color:#b9d0ff;font-size:14px}.verdict .amount{font-size:27px}.verdict p{color:#d6e1f5}.verdict>div+div h3{color:#6fedc9}
+.resultTitle{margin:0 0 11px}
+details{padding-top:11px;font-size:13px;color:var(--dim)}details summary{font-weight:590;color:var(--blue)}details p{padding-top:8px}
+#notice{background:var(--navy);padding:12px 18px;color:#fff;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-radius:10px;z-index:10;max-width:95%}
+#tourLine{position:fixed;bottom:0;left:0;right:0;height:4px;background:var(--blue);transform-origin:left}
+dialog{border:none;border-radius:18px;width:min(640px,94%);max-height:88vh;color:var(--ink);padding:0;box-shadow:0 12px 55px #102d5240}dialog::backdrop{background:#11254d85;backdrop-filter:blur(3px)}
+dialog.wide{width:min(840px,95%)}.mhead{padding:14px 20px;background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}#db{padding:17px 21px 22px;overflow-wrap:anywhere}
+#db p{margin:8px 0}#db h3{margin-top:13px}#db .row{flex-wrap:wrap}#db .option{display:block;width:100%;white-space:normal;text-align:left;padding:12px 14px;margin-bottom:9px}#db .option b{display:block;color:var(--blue);margin-bottom:4px}
+#db canvas{height:160px}#db input[type=number]{width:106px;padding:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th,td{border-bottom:1px solid #e5ebf3;padding:9px 10px}th{font-size:12px;color:var(--dim);background:#f5f8fc}.scroll{overflow:auto}.scroll table{min-width:400px}
+textarea{resize:vertical;width:100%;min-height:75px;display:block;margin:9px 0}#db pre{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:9px;background:#f0f3f9}
+.message{padding:12px 15px;background:var(--gray);border-radius:10px;margin:10px 0;line-height:1.55}.error{color:var(--amber)!important}.smallgap{gap:7px}
+@media (min-width:1450px){.frame{padding-top:45px}.spectrum{padding-inline:26px}.chart{height:280px}}
+@media(max-width:1100px){.frame{grid-template-columns:194px minmax(0,1fr);gap:24px}.step{padding:10px 6px;gap:7px}.step b{font-size:13px}.step small{font-size:11.5px}.mrow{grid-template-columns:124px 1.4fr 72px 163px 12px;gap:9px;padding-inline:15px}.mrow .chip{width:17px}.mrow .unit{font-size:14px}.barhead{flex-wrap:wrap}.pad{padding:17px}.segments button{padding:6px 8px}.kpi{padding-inline:15px}}
+@media(max-width:900px){.frame{display:block;padding-top:14px}.shell{width:94%}aside{position:static;padding:0;margin-bottom:18px}.stepTop,.progress,.step small,.source p,.source label,.reset,.brand small{display:none}.source{margin:9px 0 0;padding:0;border:0;display:flex;align-items:center;justify-content:space-between}.source select{width:auto;padding:6px 8px;margin:0;font-size:12px}nav{display:flex;gap:4px;overflow:auto}nav .step{flex:1;min-width:max-content;padding:8px;gap:5px}.step .num{width:24px;height:24px}header .shell{height:57px}.brand{font-size:20px}.brand svg{width:31px;height:31px}.frame{padding-bottom:25px}.mrow{grid-template-columns:124px 1.5fr 70px 180px 12px}.mrow .chip{width:19px}.intro{margin-bottom:14px}}
+@media(max-width:650px){.shell{width:93%}.tools{gap:3px}.tools button{font-size:12px;padding:7px}.tools button svg{width:15px}#tour{min-width:auto}.brand{gap:8px;font-size:18px}.brand span{margin-left:-5px}h1{font-size:25px;letter-spacing:-.75px}.intro{font-size:14px}.step:not(.active) b{display:none}nav .step{flex:none;padding:5px}.step.active{flex:1;justify-content:center}.step .num{width:23px;height:23px;font-size:11px}.step b{font-size:12px}.frame{padding-top:11px}.source{margin-top:7px}.source select{max-width:62%}.synthetic{font-size:10.5px}.top{font-size:10px}aside{margin-bottom:15px}.spectrum{padding:13px 11px 0}.spectrum h2{font-size:14px}.chart{height:188px}.pin{width:17px;height:19px;font-size:10px;top:2px}.chartKey{gap:6px}.chartKey .dim{display:none}.spectrum button.dark{font-size:11px;padding:6px}.wavefoot{gap:7px;font-size:11px;padding-bottom:10px}.wavefoot .link{font-size:11.5px}.kpi{padding:12px 9px}.kpi b{font-size:16px}.kpi small,.kpi .mini{font-size:11px}.kpi .mini{line-height:1.35}.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.verdict{grid-template-columns:1fr;padding:14px}.verdict>div{padding:0}.verdict>div+div{border:0;border-top:1px solid #405371;margin-top:13px;padding-top:13px}.verdict .amount{font-size:23px}.explain{padding:12px;gap:8px}.explain p{font-size:13px}.explain svg{width:17px}
+.barhead,.pad,.budget{padding:14px}.barhead,.pad>.row,.go,.under .row{flex-wrap:wrap}.bigline{gap:8px;font-size:12px}.bigline>span{width:96px}.bigline b{width:72px}.tick{gap:3px}.callout{font-size:15px}.keys{font-size:11.5px;gap:8px}.mrow{grid-template-columns:1fr 1fr 70px 10px;padding:12px 13px;gap:6px}.mrow .rail{grid-column:1/3;grid-row:2}.mrow .chips{grid-column:2/5;grid-row:1;justify-content:flex-end}.mrow .unit{grid-column:3;grid-row:2}.mrow svg{grid-column:4;grid-row:2}.mrow b{font-size:12px}.mrow .chip{width:18px;height:19px}.mrow .hint{display:none}.mrow .rail{height:12px}.under{padding:12px}.segments{gap:0}.segments button{font-size:11.5px;padding:6px 7px}.go button{white-space:normal;min-height:38px;font-size:12px}.go .primary{padding:10px 12px}.go{gap:6px;margin-top:13px}.go #back{margin-left:0;padding-inline:2px}#db{padding:15px}.barhead p{font-size:12px}.amount{font-size:21px}th,td{padding:7px 5px;font-size:11.5px}.chips{gap:4px;flex-wrap:wrap}#db .row{gap:6px}#db .option{font-size:12px}.buttonrow{flex-wrap:wrap}.pair>div{min-width:0}.badge{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.spectrum .keys{color:#bfd1e8}.spectrum .wavefoot .keys{gap:14px}.spectrum:has(#detail){padding-bottom:12px}
+.barhead>.segments{flex-shrink:0}.mrow .mini{font-size:11.5px;font-weight:460;margin-top:3px}
+@media(min-width:901px) and (max-height:820px){
+  header .shell{height:57px}.frame{padding-block:17px}.top{min-height:18px}h1{font-size:27px;margin:6px 0}.intro{margin-bottom:13px;line-height:1.4;font-size:14px}.spectrum{padding-top:13px}.chart{height:clamp(148px,25vh,205px);margin-top:6px}.wavefoot{padding-block:6px 9px}.kpi{padding:10px 16px}.kpi b{font-size:20px}.space{margin-top:11px}.explain{margin-top:11px;padding:10px 14px}.go{margin-top:12px}.barhead,.pad{padding:13px 17px}.mrow{padding-block:9px}.budget{padding-block:9px}.budget input{margin-block:9px}.tape{margin:10px 0}.step{padding-block:9px}.source{padding-top:13px;margin-top:14px}.bigline{margin:7px 0}.under{padding-block:9px}.ragcol .mutebox,.retrieved{margin-top:6px;padding-block:7px}.progress{margin-bottom:9px}.source p{font-size:12px}
+}
+@media (max-width:650px){.step:not(.active) span+span{display:none}.go{position:sticky;bottom:0;background:var(--bg);padding-block:10px;border-top:1px solid var(--line);z-index:2}.barhead>.segments{flex-shrink:1}.mrow .mini{font-size:10px}.frame{padding-bottom:5px}.wavefoot .keys{gap:8px!important;font-size:11px}.wavefoot .link{padding:0}.spectrum .row:first-child{gap:5px}.chartKey b{font-size:10px}.spectrum h2{font-size:13px}.spectrum .dark{gap:4px}.steps .step{max-width:110px}.step.active b{font-size:11.5px}.step.active{min-width:0}.step .num{width:22px;height:22px}.frame nav{gap:1px}.mini{overflow-wrap:anywhere}.barhead h2{font-size:16px}.mrow .chips{justify-self:end}}
+
+@keyframes scanIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#wave{animation:scanIn 1.1s ease-out both}
+.pin{animation:appearPin .45s .4s ease-out both}
+@keyframes appearPin{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#wave,.pin{animation:none!important}}
+</style></head>
+<body>
+<header><div class="shell row">
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40"><rect x="0" y="0" width="40" height="40" rx="12" fill="#1646da"/><path d="M5 21H10L14 10L19 30L24 7L29 21H35" stroke="#fff" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vibra<span>08</span><small>MVP · Alarm Lab</small></div>
+<div class="tools"><button class="plain" data-do="terms"><i data-icon="book"></i>Terimler</button><button id="tour" data-do="tour"></button></div>
+</div></header>
+<div class="shell frame">
+<aside>
+<div class="stepTop row"><small>DENEY AKIŞI</small><span id="position"></span></div>
+<div class="progress"><div id="progress"></div></div>
+<nav id="steps" aria-label="Deney adımları"></nav>
+<div class="source"><label for="scene">DATASET</label>
+<select id="scene"><option value="fixture">S542 · Fixed Alarms</option><option value="ml">ML · Impulse Signal</option><option value="normal">ML · Normal Signal</option></select>
+<p id="explainSet"></p><button data-do="raw" class="link"><i data-icon="database"></i>Veriyi incele</button></div>
+<button class="plain reset" data-do="reset"><i data-icon="reset"></i>Deneyi sıfırla</button>
+</aside>
+<main>
+<div class="top row"><span id="chapter"></span><span class="synthetic"><b></b> Synthetic Data</span></div>
+<h1 id="title"></h1><p class="intro" id="intro"></p>
+<div id="stage"></div>
+<div class="row go"><button class="plain" id="back" data-do="back"></button><button class="primary" data-do="next" id="next"></button></div>
+</main>
+</div>
+<div id="tourLine" hidden></div>
+<dialog id="modal" aria-labelledby="dt"><div class="row mhead"><h2 id="dt"></h2><button class="plain" data-do="close" aria-label="Kapat"><i data-icon="x"></i></button></div><div id="db"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script>'use strict';
+const Engine = (() => {
+  const rate = 12000, duration = 12, size = rate*duration, alphabet = 'ABCDEFGHIJKL';
+  const times = [1,3,3.5,4.25,6,7,7.75,9.75];
+  const round = (n,p=3) => +n.toFixed(p);
+  function rng(seed) { return () => ((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296); }
+  function features(x,offset=0) {
+    let ss=0,m=0,peak=0;
+    for(let i=offset;i<offset+512;i++){const a=x[i]; m+=a;ss+=a*a;peak=Math.max(peak,Math.abs(a));}
+    m/=512;const rms=Math.sqrt(ss/512);let m2=0,m4=0;
+    for(let i=offset;i<offset+512;i++){const d=(x[i]-m)**2;m2+=d;m4+=d*d;}
+    return [rms,peak/(rms||1),512*m4/(m2*m2||1)];
+  }
+  function train(){
+    const rnd=rng(89), xy=[];
+    for(let k=0;k<300;k++){
+      const y=k%2, amp=y ? .34+.65*rnd() : .07+.145*rnd(), phase=6.28*rnd();
+      let x=Float64Array.from({length:512},(_,i)=>amp*(.6*Math.sin(i*.12+phase)+.23*Math.cos(i*.41)+rnd()-.5+(y&&rnd()<.04?(rnd()-.5)*4:0)));
+      xy.push([features(x),y]);
+    }
+    const mean=[0,1,2].map(j=>xy.reduce((s,[v])=>s+v[j],0)/xy.length);
+    const sd=mean.map((m,j)=>Math.sqrt(xy.reduce((s,[v])=>s+(v[j]-m)**2,0)/xy.length)||1);
+    const scale=v=>[1,...v.map((a,j)=>(a-mean[j])/sd[j])], w=[0,0,0,0];
+    const predict=x=>1/(1+Math.exp(-x.reduce((s,a,j)=>s+a*w[j],0)));
+    const rows=xy.map(([v,y])=>[scale(v),y]);
+    for(let k=0;k<180;k++){
+      const grad=w.map(()=>0);
+      for(const [x,y] of rows){let d=predict(x)-y;for(let j=0;j<4;j++)grad[j]+=d*x[j];}
+      for(let j=0;j<4;j++)w[j]-=.3*grad[j]/rows.length;
+    }
+    return v=>predict(scale(v));
+  }
+  const score=train();
+  function synth(kind){
+    const r=rng(124), x=new Float64Array(size);
+    const loc=kind==='fixture'?times:kind==='normal'?[]:[1.75,3.55,4.48,7.12,7.84,10.27];
+    for(let i=0;i<size;i++){
+      let t=i/rate;
+      x[i]=(.125+.025*Math.sin(t*6.8)+.018*Math.sin(2.4*t))*(.6*Math.sin(i*.12)+.23*Math.cos(i*.41)+r()-.5);
+    }
+    loc.forEach((t,j)=>{
+      const amp=[.82,.53,.87,.62,.73,.98,.71,.56][j];
+      for(let i=-450;i<4300;i++){
+        let a=i/rate;
+        let env=(a<0?Math.exp(a*73):Math.exp(-a*8.7))*(.93+.12*Math.cos(i*.006));
+        x[i+Math.round(t*rate)]+=amp*env*(.7*Math.sin(i*.185)+.25*Math.cos(i*.41)+r()-.5+(r()<.052?(r()-.5)*3:0));
+      }
+    });
+    return x;
+  }
+  function detect(x){
+    let armed=true,high=0,low=0,indices=[],steps=0;
+    for(let i=0;i+512<=x.length;i+=256){
+      const p=score(features(x,i));steps++;
+      if(p>=.80){high++;low=0;}else{low++;high=0;}
+      if(armed&&high>=3){indices.push(i+512);armed=false;}
+      if(low>=5)armed=true;
+    }
+    return {indices,steps};
+  }
+  function make(kind){
+    const x=synth(kind),d=detect(x), ticks=kind==='fixture'?times.map(t=>Math.round(t*rate)):d.indices;
+    const events=ticks.filter(k=>k>=rate&&k+rate<=x.length).map((k,i)=>{
+      const f=features(x,k-512);
+      return {id:alphabet[i],k,t:k/rate,lo:k-rate,hi:k+rate,rms:f[0],score:score(f)};
+    });
+    return {x,events,kind,steps:d.steps,excluded:ticks.length-events.length};
+  }
+  function blocks(events,privateCopy=false){
+    const ranges=[];
+    for(const {lo,hi} of [...events].sort((a,b)=>a.lo-b.lo)){
+      const prev=ranges.at(-1);
+      if(!privateCopy&&prev&&prev.hi>=lo)prev.hi=Math.max(prev.hi,hi);
+      else ranges.push({lo,hi});
+    }
+    return ranges;
+  }
+  function cost(events,privateCopy=false){return blocks(events,privateCopy).reduce((n,b)=>n+(b.hi-b.lo)*8,0);}
+  function pick(events,cap,order,privateCopy=false,fifo=false){
+    let included=[],skipped=[];
+    for(const id of order){
+      const e=events.find(e=>e.id===id);
+      if(!e||included.includes(e)) throw Error('Geçersiz alarm');
+      if(cost([...included,e],privateCopy)<=cap)included.push(e);
+      else{skipped.push(id);if(fifo) break;}
+    }
+    return {events:included,bytes:cost(included,privateCopy),privateCopy,skipped};
+  }
+  // An exhaustive reference only for small offline examples. The requested IDs
+  // are a benchmark key, never passed to the language model.
+  function optimal(events,cap,targets=''){
+    if(events.length>12)throw Error('En fazla 12 alarm');
+    let best=[],bytes=0,hits=0;
+    for(let i=1;i<2**events.length;i++){
+      const a=events.filter((e,j)=>i&(1<<j));
+      const b=cost(a);
+      if(b>cap)continue;
+      const h=a.filter(e=>targets.includes(e.id)).length;
+      if(h>hits||(h===hits&&(a.length>best.length||(a.length===best.length&&(b<bytes||(b===bytes&&ids(a)<ids(best))))))){
+        best=a;bytes=b;hits=h;
+      }
+    }
+    return {events:best,bytes,privateCopy:false};
+  }
+  function maximum(events,cap){return optimal(events,cap);}
+  const ids=events=>events.map(e=>e.id).join('');
+  function check(order,events){
+    return typeof order==='string'&&order.length===events.length&&[...order].sort().join('')===ids(events);
+  }
+  const docs=[
+    ['YG-2','Load Review','YG-2 işleminde kaydın ilk alarmını ve yük artışından kesin olarak sonraki ilk alarmı birlikte incele.'],
+    ['YG-1','Transition Review','YG-1 işleminde yük değişiminden önceki son alarmı ve değişimden sonraki ilk alarmı birlikte incele.'],
+    ['SK-3','Recent Review','SK-3 işleminde en son oluşan iki alarmı al.'],
+    ['K-01','Alarm çevresi','Tetikten bir saniye önceki ve sonraki titreşimleri birlikte sakla. Eksik kaydı gönderme.'],
+    ['K-03','Ortak ölçüm','Zaman aralığı örtüşen kayıtların aynı ölçümlerini bir kez say. Ayrı alarm kimliklerini koru.'],
+    ['S-01','Aktarım sınırı','Sınırı aşan kaydı atla ve sıradakini dene. Seçilmeyen kayıt arşivde kalır.'],
+    ['S-03','Operatör tercihi','Kullanıcının istediği alarmlara, daha az sayıda tam kayıt taşınsa bile sırada öncelik ver.'],
+    ['A-01','Zaman ilişkisi','Yük değişiminden hemen sonraki ilk alarm için zamandan kesin olarak daha geç olan en yakın kaydı al. Öncesi için daha erken olanı al.'],
+    ['A-02','Sıralama','İlk alarm en erkendir. En yeni ve son alarm en geç olandır. Geriye doğru sıralamada son kayıttan başla.'],
+    ['A-03','Skorun anlamı','ML skoru arıza şiddetini göstermez. Yüksek titreşim düzeyi sorulursa RMS ölçümlerini kıyasla.']
+  ];
+  const clean=s=>s.toLocaleLowerCase('tr-TR').replace(/[ı]/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ');
+  function retrieve(query){
+    const stems=s=>new Set(clean(s).split(/\s+/).filter(w=>w.length>2&&!['bir','icin','olan','ile','alarm','kayit'].includes(w)).map(w=>w.slice(0,4)));
+    const parts=docs.map(d=>stems(d[1]+' '+d[2])), words=stems(query);
+    const codes=query.toUpperCase().match(/[A-Z]{2}-[0-9]+/g)||[];
+    return docs.map((d,j)=>({d,idx:j,weight:codes.includes(d[0])?1000:[...words].reduce((a,w)=>a+(parts[j].has(w)?(1+Math.log((1+parts.length)/(1+parts.filter(p=>p.has(w)).length))):0),0)}))
+      .filter(r=>r.idx>=3||r.weight===1000).sort((a,b)=>b.weight-a.weight||a.idx-b.idx).filter(r=>r.weight>0).slice(0,2).map(r=>r.d).concat([docs.find(d=>d[0]==='S-03'),docs.find(d=>d[0]==='S-01')]).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+  }
+  function prompt(data,cap,note,withDocs=true){
+    const info=data.events.map(e=>e.id+'='+round(e.t,5)+' s, RMS '+round(e.rms)+', skor '+round(e.score)).join('\n');
+    return 'Eğitim amaçlı titreşim kayıtlarını operatörün amacına göre sırala. Her alarm kimliğini tam bir kez kullan. İlk sıradaki en öncelikli. Her kayıt ±1 s, 192 kB. Her saniye 96 kB. Kesişen süreleri bir kez say. Kod bu sıraya göre kapasite kontrolü yapacak. Talepteki bir prosedürün tanımı sağlanmamışsa tahmin etme. İstek belirsizse veya kural tanımı eksikse order alanını boş bırak ve reason içinde belirt. Sadece JSON döndür. order alanı yalnızca alarm harflerini içeren bitişik metin, reason alanı tek cümle Türkçe gerekçedir.\nÖlçüm bütçesi '+cap+' bayt.\n'+info+(withDocs?'\nİlgili örnek kurallar\n'+retrieve(note).map(d=>d.join(' ')).join('\n'):'')+'\nOperatör talebi\n'+note;
+  }
+  function parse(raw,events){
+    const obj=JSON.parse(raw.trim().replace(/^```(json)?/i,'').replace(/```$/,''));
+    if(!obj || typeof obj!=='object')throw Error('Yanıt biçimi geçersiz.');
+    const order=(Array.isArray(obj.order)?obj.order.join(''):String(obj.order||'')).replace(/[\s,]/g,'').toUpperCase();
+    if(!order)throw Error('Model sıralama vermedi. '+(typeof obj.reason==='string'?obj.reason.slice(0,180):'Talebi netleştirin.'));
+    if(!check(order,events))throw Error('Model geçersiz bir sıralama verdi. Her alarm bir kez yer almalı.');
+    return {order,why:typeof obj.reason==='string'?obj.reason.slice(0,410):'Gerekçe verilmedi.'};
+  }
+  function pack(data,selection){
+    const chronological=[...selection.events].sort((a,b)=>a.k-b.k);
+    const spans=blocks(chronological,selection.privateCopy);
+    const bytes=new Uint8Array(selection.bytes);
+    const source=new Uint8Array(data.x.buffer);
+    let offset=0;
+    for(const span of spans){
+      span.offset=offset;const part=source.subarray(span.lo*8,span.hi*8);
+      bytes.set(part,offset);offset+=part.length;
+    }
+    if(offset!==bytes.length)throw Error('Boyut uyuşmazlığı');
+    const meta=chronological.map((e,i)=>{
+      const b=selection.privateCopy?spans[i]:spans.find(s=>s.lo<=e.lo&&s.hi>=e.hi);
+      const offset_B=b.offset+(e.lo-b.lo)*8;
+      const part=bytes.subarray(offset_B,offset_B+(e.hi-e.lo)*8);
+      if(part.length!==2*rate*8||!part.every((val,k)=>source[e.lo*8+k]===val))throw Error('Geri okuma uyuşmazlığı');
+      return {id:e.id,start:e.lo,stop:e.hi,index:e.k,offset_B,score:round(e.score,6)};
+    });
+    return {bytes,meta};
+  }
+  // Closed set of procedure templates. Never reads the evaluation labels.
+  function rulePlan(events,cap,code){
+    const before=events.filter(e=>e.t<7.4).at(-1),after=events.find(e=>e.t>7.4);
+    const focus=code==='SK-3'?events.slice(-2):code==='YG-1'?[before,after]:
+      ['YG-2','Direct'].includes(code)?[events[0],after]:[];
+    if(focus.length!==2||focus.some(x=>!x)||focus[0]===focus[1])return null;
+    const chosen=[],trace=[];
+    let bytes=0;
+    while(true){
+      const options=events.filter(e=>!chosen.includes(e)).map(e=>({
+        e,priority:Number(focus.includes(e)),delta:cost([...chosen,e])-bytes
+      })).filter(o=>o.delta+bytes<=cap);
+      if(!options.length)break;
+      options.sort((a,b)=>b.priority-a.priority||a.delta-b.delta||a.e.k-b.e.k||a.e.id.localeCompare(b.e.id));
+      const {e,priority,delta}=options[0];
+      chosen.push(e);bytes+=delta;trace.push({id:e.id,priority,delta,bytes});
+    }
+    return {events:chosen,bytes,trace,privateCopy:false};
+  }
+  return {rulePlan,rate,duration,size,blocks,optimal,make,features,score,detect,cost,pick,maximum,check,ids,retrieve,prompt,parse,pack,docs,round};
+})();
+if(typeof module!=='undefined')module.exports=Engine;
+</script><script>'use strict';
+// Store-only ZIP: samples stay in their original byte order.
+const Archive=(()=>{
+  const utf=s=>new TextEncoder().encode(s);
+  const table=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+  function crc(data){let v=-1;for(const b of data)v=table[(v^b)&255]^(v>>>8);return (v^-1)>>>0;}
+  function join(parts){
+    const out=new Uint8Array(parts.reduce((s,p)=>s+p.length,0));let k=0;
+    for(const part of parts){out.set(part,k);k+=part.length;}return out;
+  }
+  function zip(files){
+    const bin=[],dir=[];let pos=0;
+    for(let [key,data] of Object.entries(files)){
+      const name=utf(key);if(typeof data==='string')data=utf(data);
+      const header=new Uint8Array(30), v=new DataView(header.buffer);
+      v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,2048,true);
+      const now=new Date();v.setUint16(10,(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),true);
+      v.setUint16(12,((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),true);
+      v.setUint32(14,crc(data),true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,name.length,true);
+      const h=new Uint8Array(46),hv=new DataView(h.buffer);
+      hv.setUint32(0,0x02014b50,true);hv.setUint16(4,20,true);h.set(header.subarray(4),6);hv.setUint32(42,pos,true);
+      bin.push(header,name,data);dir.push(h,name);pos+=header.length+name.length+data.length;
+    }
+    const d=join(dir),end=new Uint8Array(22),e=new DataView(end.buffer);
+    e.setUint32(0,0x06054b50,true);e.setUint16(8,dir.length/2,true);e.setUint16(10,dir.length/2,true);
+    e.setUint32(12,d.length,true);e.setUint32(16,pos,true);return join([...bin,d,end]);
+  }
+  async function bundle(E,d,p,details){
+    const {bytes,meta}=E.pack(d,p);
+    if(bytes.length>details.budget_B||!meta.length)throw Error('Aktarım sınırı veya boş plan');
+    async function digest(data){
+      if(!globalThis.crypto?.subtle)return null;
+      return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
+    }
+    for(const m of meta)m.sha256=await digest(bytes.subarray(m.offset_B,m.offset_B+(m.stop-m.start)*8));
+    const info={format:'Vibra08-v1',synthetic:true,source:d.kind,rate_Hz:E.rate,encoding:'little-endian binary64',sha256:await digest(bytes),shared_B:bytes.length,shared:!p.privateCopy,events:meta,...details};
+    const labels='alarm,zaman_s,baslangic_ornek,bitis_haric,konum_bayt,model_skoru\n'+meta.map(m=>[m.id,m.index/E.rate,m.start,m.stop,m.offset_B,m.score].join(',')).join('\n');
+    return zip({'samples.bin':bytes,'events.json':JSON.stringify(info,null,2),'alarmlar.csv':labels+'\n','OKU.txt':'Vibra 08 | Sentetik gösterim kaydı\nHer alarm için samples.bin içinde offset_B konumundan itibaren 24.000 adet 8 baytlık little-endian float64 okuyun. Bitiş örneği hariçtir. Sınır yalnızca samples.bin için geçerlidir.\n'});
+  }
+  return {bundle};
+})();
+if(typeof module!=='undefined')module.exports=Archive;
+</script><script>'use strict';
+const E=Engine,$=id=>document.getElementById(id),$$=q=>[...document.querySelectorAll(q)];
+const n=(v,d=0)=>v.toLocaleString('tr-TR',{maximumFractionDigits:d}),kb=b=>n(b/1000,3)+' kB',time=t=>n(t,4)+' s',pct=(x,y)=>y?'%'+n(100*x/y,1):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const letters=s=>[...s].join(', ')||'—', sorted=p=>[...E.ids(p.events)].sort().join('');
+const paths={book:'M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14',reset:'M4 10a8 8 0 1 1 2 8 M4 4v6h6',database:'M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',x:'M6 6l12 12M6 18L18 6',play:'M6 4l13 8-13 8z',pause:'M8 5v14 M16 5v14',right:'M4 12h16m-6-6 6 6-6 6',left:'M20 12H4m6-6-6 6 6 6',check:'M4 12l5 5L20 6',hint:'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M12 11v5m0-9v.5',next:'M9 6l6 6-6 6',repeat:'M3 7h14l-3-3m3 3-3 3m7 7H7l3-3m-3 3 3 3'};
+const icon=(key,size=17)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[key]+'"/></svg>';
+$$('[data-icon]').forEach(e=>e.outerHTML=icon(e.dataset.icon));
+const btn=(key,label,cls='',extra='')=>'<button class="'+cls+'" data-do="'+key+'" '+extra+'>'+label+'</button>';
+const explain=body=>'<div class="explain">'+icon('hint',19)+'<p>'+body+'</p></div>';
+const table=(names,rows)=>'<div class="scroll"><table><thead><tr>'+names.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const kpi=(head,number,txt)=>'<div class="kpi"><small>'+head+'</small><b>'+number+'</b><div class="mini">'+txt+'</div></div>';
+const rail=(v,color,delay=0)=>'<div class="rail"><i style="width:'+Math.max(0,Math.min(100,v))+'%;--fill:'+color+';animation-delay:'+delay+'ms"></i></div>';
+const line=(title,text,percent,color,delay=0)=>'<div class="bigline"><span>'+title+'</span>'+rail(percent,color,delay)+'<b>'+text+'</b></div>';
+function dialog(title,html,wide=false){
+ $('dt').textContent=title;$('modal').classList.toggle('wide',wide);$('db').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0;
+}
+function closeDialog(){if($('modal').open)$('modal').close();}
+let noticeTimer;
+function msg(s){clearTimeout(noticeTimer);$('notice').textContent=s;$('notice').hidden=false;noticeTimer=setTimeout(()=>$('notice').hidden=true,3100);}
+function save(name,content,type='text/csv;charset=utf-8'){
+ const url=URL.createObjectURL(new Blob([content],{type})),anchor=document.createElement('a');anchor.href=url;anchor.download=name;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),8000);
+}
+function csv(tag,lines){save('Vibra08_'+data.kind+'_'+tag+'.csv','\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n'));}
+const fixedScenes=[
+ ['YG-2','İlk alarm ve yük artışının sonrası','Kayıt başladıktan 7,4 saniye sonra yük arttı. YG-2 prosedüründeki kayıtları gönder.'],
+ ['YG-1','Yük artışının iki yanı','Kayıt başladıktan 7,4 saniye sonra yük değişti. YG-1 prosedürüne göre kayıtları seç.'],
+ ['SK-3','En yeni iki alarm','Son kontrol için SK-3 prosedürünü uygula.'],
+ ['Direct','Açık talep','İlk alarmı ve 7,4 saniyeden sonraki ilk alarmı gönder.']
+];
+const labels=[['Signal','Alarmları bul'],['Shared Storage','Ortak ölçümü gör'],['RAG','Talebi yorumla'],['Comparison','Yöntemleri kıyasla'],['Results','Sonucu açıkla']];
+const methods={
+ rule:['Rule + Cost','LLM kullanılmaz. Hazır talebin zaman kuralını uygular. Sığanlar arasında önce istenen kayıt, sonra en az ek bayt, eşitlikte en erken alarm seçilir. Her adımda maliyet yeniden hesaplanır.','#bd5b16'],
+ fifo:['Separate FIFO','En eski alarmdan başlar. Her kayıt ayrı 192 kB tutar. Sıradaki kayıt sığmadığında durur.','#8f9eb5'],
+ shared:['Shared FIFO','Aynı zaman sırasını izler. Aynı ölçümü yalnızca bir kez sayar. İlk sığmayan kayıtta durur.','#6f98e6'],
+ max:['Max Records','Sınıra sığan en fazla tam kaydı seçer. Eşitlikte daha az veri kullanan, sonra daha erken olan listeyi alır. Operatör isteğini kullanmaz.','#2656e1'],
+ target:['Target First','Doğru hedefler önceden verilir. Önce hedefleri, sonra tam kayıt sayısını artırır. Eşitlikte daha az veri kullanan, sonra daha erken olan listeyi alır. Bu bir kıyas noktasıdır.','#0d9078'],
+ ml:['ML Score','En yüksek model skorundan başlar. Sığmayan kaydı atlar. Skor fiziksel arızanın şiddetini göstermez.','#ab78c1'],
+ manual:['Manual','Elle işaretlenen kayıtların ortak ölçümleri yalnızca bir kez sayılır.','#356184'],
+ off:['Qwen · RAG Off','Dil modeline yalnızca talep ve oturum özeti gider. Verilen sırayla sığan kayıtlar seçilir.','#9c73d9'],
+ on:['Qwen · RAG On','Aynı talebe bulunan belge parçaları eklenir. Verilen sırayla sığan kayıtlar seçilir.','#794bba']
+};
+let data,a,ids,targets,note,code,cap=576000,pair=['B','C'],stage=0,metric='count',plans={},runs={},errors={},model='qwen3:1.7b',rev=0,busy=false;
+let seconds=0,frame=0,tour=false,turnTimeout,activeQuery=null;
+let chartTimers=[];
+const local=location.protocol==='http:'&&location.hostname==='127.0.0.1';
+const hits=p=>p.events.filter(x=>targets.includes(x.id)).length;
+const method=k=>runs[k]?.manual?'Manual · RAG '+(k==='on'?'On':'Off'):methods[k][0];
+const figures=p=>p.events.length+' kayıt · '+hits(p)+'/'+targets.length+' hedef · '+kb(p.bytes);
+function badges(p){
+ const s=sorted(p);
+ return '<span class="chips">'+[...ids].map(id=>{
+ const selected=s.includes(id),hit=targets.includes(id);
+ return '<span class="chip '+(hit?(selected?'match':'missed'):(selected?'':'neutral'))+'" title="'+id+(hit?' • hedef':'')+(selected?' • seçildi':' • dışarıda')+'">'+id+'</span>';
+ }).join('')+'</span>';
+}
+function invalidate(){rev++;activeQuery?.abort();activeQuery=null;busy=false;runs={};errors={};}
+function task(i){
+ invalidate();if(!a.length){code='';targets='';note='';return;}
+ const after=a.find(x=>x.t>7.4),before=a.filter(x=>x.t<7.4).at(-1);
+ code=fixedScenes[i][0];note=fixedScenes[i][2];
+ targets=i===2?ids.slice(-2):(i===1?before.id:ids[0])+after.id;
+}
+function load(){
+ data=E.make($('scene').value);a=data.events;ids=E.ids(a);seconds=0;pair=['B','C'];cap=576000;metric='count';task(0);
+ $('explainSet').textContent=data.kind==='fixture'?'8 sabit alarm. Aynı örnekle yöntemleri kıyaslayın.':data.kind==='ml'?'Yapay darbeleri model tespit eder.':'Darbesiz sinyalde modeli deneyin.';
+ go(0);
+}
+function recalc(){
+ plans={};if(!a.length)return;
+ plans.fifo=E.pick(a,cap,ids,true,true);plans.shared=E.pick(a,cap,ids,false,true);
+ if(data.kind==='ml')plans.ml=E.pick(a,cap,E.ids([...a].sort((u,v)=>v.score-u.score)));
+ const rp=E.rulePlan(a,cap,code);if(rp)plans.rule=rp;
+ plans.max=E.maximum(a,cap);plans.target=E.optimal(a,cap,targets);
+ for(const k of ['off','on'])if(runs[k])plans[k]=E.pick(a,cap,runs[k].order);
+}
+function updateTour(){
+ clearTimeout(turnTimeout);chartTimers.forEach(clearTimeout);chartTimers=[];$('tour').classList.toggle('active',tour);
+ $('tour').innerHTML=tour?icon('pause')+'Sunumu durdur':icon('play')+'Sunumu oynat';
+ const l=$('tourLine');l.hidden=!tour;l.style.animation='none';
+ if(!tour)return;
+ const delay=[12750,9800,12400,15800,11000][stage];
+ if(stage===3){
+  metric='count';bars();
+  for(const [next,ms] of [['hit',4900],['cost',10200]])chartTimers.push(setTimeout(()=>{if(tour&&stage===3){metric=next;bars();}},ms));
+ }
+ void l.offsetWidth;l.style.animation='grow '+delay+'ms linear both';
+ turnTimeout=setTimeout(()=>{if(!tour)return;if(stage===4){tour=false;updateTour();}else go(stage+1);},delay);
+}
+function stopTour(){if(tour){tour=false;updateTour();pause();}}
+function go(index,scroll=true){
+ pause();closeDialog();stage=Math.max(0,Math.min(4,index));recalc();
+ $('position').textContent=(stage+1)+' / 5';$('progress').style.width=20*(stage+1)+'%';
+ $('steps').innerHTML=labels.map(([x,y],i)=>btn('go','<span class="num">'+(i<stage?icon('check',15):'0'+(i+1))+'</span><span><b>'+x+'</b><small>'+y+'</small></span>','step '+(i===stage?'active':i<stage?'done':''),'data-i="'+i+'" aria-label="'+(i+1)+' '+x+' '+y+'" '+(i===stage?'aria-current="step"':''))).join('');
+ $('chapter').textContent='ADIM 0'+(stage+1)+'  /  '+labels[stage][0].toUpperCase();
+ $('back').innerHTML=icon('left')+'Geri';$('back').disabled=!stage;
+ $('next').innerHTML=['Ortak ölçümleri gör','Operatör talebine geç','Yöntemleri karşılaştır','Sonucu incele','Yeniden başla'][stage]+icon(stage===4?'reset':'right');
+ if(!a.length)$('next').innerHTML='Darbeli sinyali dene '+icon('right');
+ const box=$('stage');box.classList.remove('enter');
+ if(!a.length&&stage>0){
+   heading('Bu sinyalde aktarılacak alarm yok.','Model 561 pencereyi taradı. Üç yüksek skor art arda gelmediği için kayıt oluşmadı.');
+   box.innerHTML='<div class="panel pad"><h2>Normal Signal</h2><p>Boş kayıt listesinden tasarruf yüzdesi veya kazanan yöntem hesaplamıyoruz. Darbeli sinyalde aynı modeli deneyebilirsiniz.</p></div>';
+ }else [signal,storage,rag,comparison,results][stage]();
+ void box.offsetWidth;box.classList.add('enter');if(scroll)window.scrollTo(0,0);updateTour();
+}
+function heading(t,s){$('title').textContent=t;$('intro').textContent=s;}
+function signal(){
+ const fixed=data.kind==='fixture';
+ heading(fixed?'Sekiz alarmın hangilerini gönderelim?':a.length?'Model hangi titreşimleri işaretledi?':'Model normal sinyalde alarm verecek mi?',fixed?
+ 'Tek bir motora ait 12 saniyelik örneği izleyin. Her alarmın öncesini ve sonrasını incelemek istiyoruz ve bu turda '+kb(cap)+' veri taşıyabiliyoruz.':
+ 'Aynı yapay motor sinyalini 512 ölçümlük pencerelerle tarıyoruz. Model üst üste üç yüksek skor gördüğünde tek bir alarm üretiyor.');
+ $('stage').innerHTML='<div class="spectrum"><div class="row"><h2>Vibration Signal</h2><div class="chartKey"><span class="dim">12 kHz</span><b id="clock">0 s</b>'+btn('play',icon('play',14)+'Oynat','dark','id="play"')+'</div></div>'+
+ '<div class="chart"><canvas id="wave" aria-label="Zaman ve bağıl titreşim genliği"></canvas><div id="markers"></div><div id="cursor"></div></div>'+
+ '<div class="row wavefoot"><div class="keys"><span class="legend">Amplitude</span><span class="legend impulse">Peak</span><span class="legend point">Alarm</span></div>'+btn('raw','Raw Data '+icon('next',14),'link')+'</div></div>'+
+ '<div class="panel kpis space">'+kpi('Samples','144.000','12.000 ölçüm/s')+kpi('Alarms',a.length,fixed?'Sabit alarm anları':'ML tetikleri')+kpi('Record Size','192 kB','2 s × 12 kHz × 8 B')+'</div>'+
+ explain(!a.length?'Bu deneyde alarm yok. Darbeli sinyalde aynı modelin ne bulacağını aşağıdaki düğmeyle görebilirsiniz.':
+ '<b>Bir alarm harfine tıklayın.</b> İşaretli anın 1 saniye öncesi ve 1 saniye sonrası birlikte bir <b>Record</b> oluşturur. '+(fixed?'Burada alarm zamanları sabit. Modeli denemek için Dataset menüsünden ML seçin.':'Bu model yalnızca yapay örneklerle eğitildi. Skor, arızanın şiddetini göstermez.'))+
+ '<details><summary>Veri nereden geliyor? ML nasıl çalışıyor?</summary><p>Bu ölçümler tarayıcıda sabit bir başlangıç değeriyle üretiliyor. Gerçek makineye bağlı değiliz. Logistic Regression, 300 yapay örnekten öğrenir. Her 256 ölçümde son 512 ölçümün RMS, Crest Factor ve Kurtosis değerlerini kullanır. Eşik 0,80. Beş düşük skor yeni alarma izin verir. S542’de kıyaslama için önceden belirlenmiş zamanlar kullanılır.</p></details>';
+ requestAnimationFrame(()=>{if(stage!==0)return;plot();if(tour)startPlayer();});
+}
+function draw(canvas,start,end,detail){
+  if(!canvas||!canvas.isConnected)return;
+  let w=canvas.clientWidth,h=canvas.clientHeight;if(w<100||h<40)return;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  let left=36,right=w-10,top=26,bottom=h-24,mid=(top+bottom)/2,range=(bottom-top)/2;
+  const xx=t=>left+(right-left)*(t-start)/(end-start);
+  const low=Math.round(start*E.rate),hi=Math.round(end*E.rate);
+  let max=0;for(let i=low;i<hi;i++)max=Math.max(max,Math.abs(data.x[i]));
+  max=Math.max(1,Math.ceil(max*2)/2);
+  const yy=y=>mid-range*y/max;
+  function line(x,y,a,b,color,dashes=[]){ctx.strokeStyle=color;ctx.setLineDash(dashes);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();}
+  ctx.font='10px ui-monospace,Menlo,monospace';ctx.textBaseline='middle';
+  for(let i=-2;i<=2;i++){
+    const y=yy(i*max/2);
+    line(left,y,right,y,i===0?'#52708f':'#2b4260');
+    ctx.textAlign='right';ctx.fillStyle='#a3bddb';ctx.fillText((i*max/2).toLocaleString('tr-TR'),left-8,y);
+  }
+  let ticks=detail?4:w<510?6:12;
+  for(let j=0;j<=ticks;j++){
+    let t=start+(end-start)*j/ticks,x=xx(t);
+    line(x,top,x,bottom,'#253d59');ctx.textAlign=j===ticks?'right':'center';
+    ctx.fillText(detail?n(t,2):String(j*12/ticks),x,bottom+14);
+  }
+  const show=detail?[detail]:a;
+  for(const e of show){
+    let x=xx(e.t);
+    let grad=ctx.createLinearGradient(x-12,0,x+12,0);
+    grad.addColorStop(0,'#eca06200');grad.addColorStop(.5,'#eca06215');grad.addColorStop(1,'#eca06200');
+    ctx.fillStyle=grad;ctx.fillRect(x-12,top,24,bottom-top);
+    line(x,top-4,x,bottom,'#e59d62a6',[3,4]);
+  }
+  if(detail){ctx.fillStyle='#ffc28c';ctx.textAlign='center';ctx.fillText('Alarm '+detail.id,xx(detail.t),10);}
+  ctx.setLineDash([]);ctx.lineWidth=1/dpr;
+  const count=Math.floor((right-left)*dpr);
+  for(let j=0;j<count;j++){
+    let a=low+Math.floor(j*(hi-low)/count),b=low+Math.floor((j+1)*(hi-low)/count);
+    let mn=Infinity,mx=-Infinity;for(let k=a;k<b;k++){mn=Math.min(mn,data.x[k]);mx=Math.max(mx,data.x[k]);}
+    const x=left+j/dpr;
+    ctx.fillStyle=Math.max(Math.abs(mn),Math.abs(mx))>.395?'#ffad68':'#54dfcf';
+    ctx.fillRect(x,yy(mx),1/dpr+.15,Math.max(.8,(mx-mn)*range/max));
+  }
+}
+function plot(){
+ const canvas=$('wave');if(!canvas)return;draw(canvas,0,12,null);
+ $('markers').innerHTML=a.map((e,i)=>btn('event',e.id,'pin','data-id="'+e.id+'" title="'+time(e.t)+'" style="left:'+e.t/12*100+'%;top:'+(canvas.clientWidth<597&&i>0&&e.t-a[i-1].t<.75?'24':'0')+'px"')).join('');
+ canvas.onclick=ev=>{stopTour();pause();const b=canvas.getBoundingClientRect();seek(Math.max(0,Math.min(12,(ev.clientX-b.left-36)*12/(b.width-46))));rawTable(Math.min(E.size-1,Math.floor(seconds*E.rate)));};
+ seek(seconds);
+}
+function seek(t){seconds=t;if(!$('wave'))return;$('clock').textContent=n(t,2)+' s';$('cursor').style.left=36+($('wave').clientWidth-46)*t/12+'px';$('cursor').style.display=t?'block':'none';$$('.pin').forEach((el,i)=>el.classList.toggle('active',Math.abs(a[i].t-t)<.2));}
+function pause(){if(frame)cancelAnimationFrame(frame);frame=0;if($('play'))$('play').innerHTML=icon('play',14)+'Oynat';}
+function startPlayer(){if(frame||!$('wave'))return;if(seconds>=12)seconds=0;const base=performance.now()-seconds*1000;
+ $('play').innerHTML=icon('pause',14)+'Duraklat';const tick=t=>{seek(Math.min(12,Math.max(0,t-base)/1000));if(seconds>=12)pause();else frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);}
+window.addEventListener('resize',plot);
+function rawTable(i=0){
+ pause();
+ dialog('Raw Data · '+(data.kind==='fixture'?'S542':data.kind==='ml'?'Impulse Signal':'Normal Signal'),
+ '<p>Tek kanallı yapay sinyal. Her satır bir ölçümdür. Zamanı bulmak için örnek numarasını 12.000’e böleriz.</p>'+
+ '<div class="row">'+btn('fullcsv',icon('down')+'144.000 ölçümü indir','primary')+btn('eventcsv','Alarm listesini indir','',!a.length?'disabled':'')+'</div>'+
+ '<div class="row space"><label>Sample Index &nbsp;<input id="ix" type="number" min="0" max="143999" value="'+i+'"></label><div>'+btn('prevRows','←')+' '+btn('moreRows','→')+'</div></div><div id="samples" class="space"></div><h3>Alarm Records</h3>'+
+ table(['ID','Time (s)','Window (s)','RMS','ML Score'],a.map(e=>[btn('event',e.id,'link','data-id="'+e.id+'"'),n(e.t,4),n(e.t-1,4)+' – '+n(e.t+1,4),n(e.rms,4),n(e.score,5)])),true);
+ $('ix').onchange=refreshSamples;refreshSamples();
+}
+function refreshSamples(){
+ const x=Math.min(E.size-1,Math.max(0,Math.floor(+$('ix').value||0)));$('ix').value=x;
+ $('samples').innerHTML=table(['Sample Index','Time (s)','Amplitude'],Array.from({length:Math.min(7,E.size-x)},(_,i)=>[x+i,((x+i)/E.rate).toFixed(7),data.x[x+i].toFixed(8)]));
+}
+function rawCSV(e){
+ const lo=e?e.lo:0,hi=e?e.hi:E.size,lines=['\uFEFFindex;seconds;value'];
+ for(let i=lo;i<hi;i++)lines.push(i+';'+(i/E.rate).toFixed(8)+';'+data.x[i]);
+ save('Vibra08_'+data.kind+'_'+(e?e.id:'raw')+'.csv',lines.join('\r\n'));
+}
+function eventDetails(id){
+ pause();const e=a.find(x=>x.id===id);if(!e)return;
+ seek(e.t);
+ dialog('Alarm '+id+' · '+time(e.t),'<p>Bu kayıt '+time(e.t-1)+' ile '+time(e.t+1)+' arasındaki 24.000 ölçümü saklar.</p><div class="spectrum"><canvas id="detail"></canvas></div>'+
+ '<p>RMS '+n(e.rms,4)+' · ML Score '+n(e.score,5)+' · 192 kB</p><p>'+(data.kind==='fixture'?'Alarm zamanı bu senaryoda önceden tanımlandı.':'Alarmı model tetikledi.')+'</p>'+
+ '<div class="row">'+btn('at','Ölçümleri incele','primary','data-id="'+id+'"')+btn('partcsv','2 saniyeyi indir','','data-id="'+id+'"')+'</div>');
+ const chart=$('detail');requestAnimationFrame(()=>draw(chart,e.t-1,e.t+1,e));
+}
+function storage(){
+ heading('İki alarm aynı ölçümü kullanırsa ne olur?','Her iki kaydın ortak bölümünü bir kez yazıyoruz. Alarm kimlikleri ayrı kalıyor. İki farklı harf seçip yeşil bölümün nasıl değiştiğini izleyin.');
+ const opts=pair.map((c,i)=>'<select aria-label="Alarm '+(i+1)+'" id="pair'+i+'">'+a.map(e=>'<option '+(e.id===c?'selected':'')+' value="'+e.id+'">Alarm '+e.id+'</option>').join('')+'</select>').join(' ');
+ $('stage').innerHTML='<section class="panel pad"><div class="row"><h2>Record Overlap</h2><div>'+opts+'</div></div>'+
+ '<div class="keys" style="margin-top:12px"><span><i></i>Tek kayda ait</span><span><i class="green"></i>Ortak bölüm</span>'+btn('replay',icon('repeat',14)+'Tekrar oynat','link')+'</div><div id="tracks"></div></section><div id="saving"></div>';
+ for(const i of [0,1])$('pair'+i).onchange=()=>{stopTour();const old=pair[i];pair[i]=$('pair'+i).value;if(pair[i]===pair[1-i]){$('pair'+(1-i)).value=old;pair[1-i]=old;}tapes();};
+ tapes();
+}
+function tapes(){
+ const selection=a.filter(e=>pair.includes(e.id)),[x,y]=selection;
+ const lo=x.lo,hi=y.hi,total=E.cost(selection),diff=384000-total;
+ const block=(i,j,green=false)=>'<i class="'+(green?'share':'')+'" style="left:'+100*(i-lo)/(hi-lo)+'%;width:'+100*(j-i)/(hi-lo)+'%"></i>';
+ const share=diff?block(y.lo,x.hi,true):'';
+ $('tracks').innerHTML=selection.map(e=>'<div class="tape"><div class="row"><b>'+e.id+' · '+time(e.t-1)+' – '+time(e.t+1)+'</b><span>192 kB</span></div><div class="track">'+block(e.lo,e.hi)+share+'</div></div>').join('')+
+ '<div class="tape"><div class="row"><b>Shared Storage · Tek kopya</b><b class="mint">'+kb(total)+'</b></div><div class="track">'+E.blocks(selection).map(b=>block(b.lo,b.hi)).join('')+share+'</div></div>';
+ const sep=E.cost(a,true),compact=E.cost(a);
+ $('saving').innerHTML='<div class="panel space pad"><div class="row"><h2>Storage Savings · Bu iki kayıt</h2><span class="pill ok">'+pct(diff,384000)+' tasarruf</span></div>'+
+ line('Separate', '384 kB',100,'#95a7c6',40)+line('Shared',kb(total),100*total/384000,'#0d9179',440)+
+ '<p>'+(diff?'Ortak '+time(diff/96000)+' boyunca '+n(diff/8)+' ölçüm tekrar yazılmadı. Böylece '+kb(diff)+' kazanıldı.':'Bu kayıtlar kesişmiyor. Ortak saklamadan kazanç yok.')+'</p></div>'+
+ explain('<b>Tüm arşivde</b> '+a.length+' alarm ayrı ayrı '+kb(sep)+', ortak saklandığında '+kb(compact)+' tutuyor. Toplam kazanç <b>'+pct(sep-compact,sep)+'</b>. Bu hesap, iki alarmın hesabından ayrı.');
+}
+function rag(){
+ heading('Bakım ekibi hangi kayıtları istiyor?','RAG (Retrieval-Augmented Generation) önce ilgili belgeyi bulur, sonra soruyla birlikte Qwen’e verir. Aynı istek için iki model girdisini karşılaştırın.');
+ const matches=E.retrieve(note),rule=matches.find(r=>r[0]===code),explicit=code==='Direct',custom=code==='Custom';
+ $('stage').innerHTML='<section class="panel pad"><div class="row"><h2>Operator Request</h2>'+btn('choose','Talebi değiştir ▾','link')+'</div><div class="callout">“'+esc(note)+'”</div><p>Bu deney için yazılan örnek kuralları kullanıyoruz. İsterseniz “Talebi değiştir” ile açık bir istek deneyin.</p></section>'+
+ '<div class="pair space"><div class="panel pad ragcol"><div class="raghead"><span class="pill">RAG Off</span><b>Belge eklenmedi</b></div><p>Qwen yalnızca operatör notunu ve alarm tablosunu görür.</p><div class="mutebox">'+(rule?'<b>'+rule[0]+' tanımı eksik.</b> Hangi alarmların istendiği tek başına bu koddan çıkarılamaz.':explicit?'İstenen zamanlar notta açıkça yazıyor. Bu soruda belge araması gerekmeyebilir.':'Kullanıcının notu, zamanlar ve skorlar var. Prosedür metni verilmez.')+'</div></div>'+
+ '<div class="panel pad ragcol selected"><div class="raghead"><span class="pill ok">RAG On</span><b>Belge araması</b></div><p>Aynı girdiye ilgili kural parçaları eklenir.</p><div class="retrieved"><b>'+matches[0][0]+' · '+matches[0][1]+'</b><br>'+matches[0][2]+'</div></div></div>'+
+ '<div class="panel space pad"><div class="row"><h2>Target Records</h2><div class="chips">'+[...targets].map(id=>btn('event',id+' · '+time(a.find(e=>e.id===id).t),'chipbtn wide selected','data-id="'+id+'"')).join('')+'</div></div>'+
+ '<p style="margin-top:8px">'+(custom?'Hedefleri siz işaretlediniz.':code==='YG-1'?'Yük değişiminden hemen önceki ve hemen sonraki kayıtları zaman tablosundan bulduk.':code==='SK-3'?'Zaman tablosunun son iki satırı isteniyor.':'Zaman tablosunda '+targets[0]+' ilk alarm. '+targets[1]+', 7,4 saniyeden sonraki ilk alarm.')+' Bu harfler değerlendirme için saklanır. Qwen’e doğru cevap olarak gönderilmez.</p></div>'+
+ explain('Hazır taleplerde <b>Rule + Cost</b> model kullanmadan çalışır. Comparison ekranında satıra basarak her adımın maliyetini inceleyin. Özel metinde bu yöntem devre dışıdır. '+btn('qtest','Qwen testini aç '+icon('next',13),'link'))+
+ '<details><summary>Hangi kaynaklar bulundu? Retrieval nasıl çalışıyor?</summary><p>Önce prosedür kodu, sonra sözcük eşleşmesi aranır. Gerekirse temel seçim kuralları eklenir. Bu sürüm küçük, yerel bir metin araması kullanır.</p>'+matches.map(m=>'<p><b>'+m[0]+' · '+m[1]+'</b> '+m[2]+'</p>').join('')+'</details>';
+}
+function choose(){
+ dialog('Operatör talebini değiştir',fixedScenes.map(([c,title,t],i)=>btn('preset','<b>'+c+' · '+title+'</b>'+t,'option','data-i="'+i+'"')).join('')+
+ '<hr><h3>Custom Request</h3><p>Talebinizi yazın ve değerlendirmede doğru sayılacak alarmları seçin.</p><textarea id="custom" aria-label="Yeni talep" maxlength="300" rows="2"></textarea><div id="customIDs" class="chips">'+[...ids].map(c=>btn('mark',c,'chipbtn','data-id="'+c+'" aria-pressed="false"')).join('')+'</div><div class="space">'+btn('useCustom','Talebi uygula','primary')+'</div>');
+}
+const metrics={count:'Records',hit:'Target Hits',cost:'kB / Record',used:'Payload'};
+const metricHelp={count:'Daha yüksek değer, aynı sınırda daha fazla tam kayıt demektir.',hit:'Yalnızca istenen alarm kimlikleri sayılır. Hedeflerin tümü seçilirse istek karşılanır.',cost:'Ölçüm baytlarını tam kayıt sayısına bölüyoruz. Kısa çubuk, kayıt başına daha az veri demektir.',used:'Çubuk, kullanılan veri miktarını gösterir. Bütçeyi doldurmak tek başına başarı değildir.'};
+function comparison(){
+ heading('Aynı sınırda hangi yöntem ne kazandırıyor?','Her yöntem aynı '+a.length+' alarmı ve aynı aktarım sınırını kullanıyor. İstenen kayıtlar '+letters(targets)+'. Bir ölçüt seçip çubukları karşılaştırın.');
+ $('stage').innerHTML='<section class="panel budget"><div class="row"><h3>Transfer Budget &nbsp; <output id="budget"></output></h3><div class="chips">'+[192,384,576,768].map(v=>btn('budget',v+' kB','chipbtn wide','data-v="'+v+'"')).join('')+'</div></div><input aria-label="Transfer Budget (kB)" id="capacity" type="range" min="0" max="1536" step="24" value="'+cap/1000+'"><div class="tick"><span>0 kB</span><span>1.536 kB</span></div></section>'+
+ '<section class="panel space"><div class="row barhead"><h2>Method Comparison</h2><div class="segments">'+Object.entries(metrics).map(([k,m])=>btn('metric',m,'','data-key="'+k+'"')).join('')+'</div></div><div id="bars"></div><div class="under" id="interpret"></div></section>'+
+ '<div class="row space buttonrow"><div class="keys"><span><i class="green"></i>İstenen ve seçilen</span><span><i style="background:#a44015"></i>Eksik hedef</span></div>'+
+ '<div>'+btn('manual','Elle seç','link')+' '+btn('qtest','Qwen testi','link')+' '+btn('csv','CSV '+icon('down',14),'link')+'</div></div>';
+ $('capacity').oninput=()=>{stopTour();budget(+$('capacity').value*1000);};bars();
+}
+function budget(b){
+ if(cap===b)return;
+ const cleared=Object.keys(runs).length>0;cap=b;$('capacity').value=cap/1000;invalidate();recalc();bars();
+ if(cleared)msg('Bütçe değişti. Yeni bir Qwen testi gerekir.');
+}
+function val(p){return metric==='count'?p.events.length:metric==='hit'?hits(p):metric==='used'?p.bytes/1000:p.events.length?p.bytes/1000/p.events.length:null;}
+function bars(){
+ $('budget').textContent=kb(cap);
+ $$('[data-do=budget]').forEach(b=>b.classList.toggle('selected',+b.dataset.v===cap/1000));
+ $$('[data-do=metric]').forEach(b=>{b.classList.toggle('selected',b.dataset.key===metric);b.setAttribute('aria-pressed',b.dataset.key===metric);});
+ const entries=Object.entries(plans), vv=Object.values(plans).map(val).filter(v=>v!==null);
+ const best=metric==='cost'?Math.min(...vv):Math.max(...vv);
+ const max=metric==='count'?a.length:metric==='hit'?targets.length:metric==='cost'?192:cap/1000;
+ const show=p=>val(p)===null?'—':n(val(p),2)+(metric==='hit'?' / '+targets.length:metric==='used'?' kB':'');
+ const winners=entries.filter(([k,p])=>val(p)===best).map(([k])=>method(k));
+ $('bars').innerHTML=entries.map(([k,p],i)=>btn('plan','<span><b>'+method(k)+'</b><span class="mini" style="display:block">'+kb(p.bytes)+'</span></span>'+
+ rail(max&&val(p)!==null?100*val(p)/max:0,methods[k][2],i*85)+'<span class="unit">'+show(p)+'</span>'+badges(p)+icon('next',14),'mrow','data-key="'+k+'"')).join('');
+ const summary=cap<192000?'Tek bir tam kayıt için en az 192 kB gerekir.':metric==='used'?'Bütçe '+kb(cap)+'.':metric==='hit'&&best===0?'Hiçbir yöntem hedef kaydı taşıyamadı.':(metric==='cost'?'En az veri':'En yüksek değer')+' · '+winners.join(' ve ')+' ('+n(best,2)+(metric==='cost'?' kB/kayıt':'')+').';
+ $('interpret').innerHTML='<b>'+summary+'</b> '+metricHelp[metric]+'<p>Satıra tıklayarak hangi kayıtların neden seçildiğini görün. <b>Target First</b> hedefleri önceden bilen referanstır. '+(!plans.on&&!plans.off?'Henüz Qwen sonucu yok.':'Model veya elle girilen yanıtlar ayrı satırlarda gösterilir.')+'</p>';
+}
+function results(){
+ const m=plans.max,r=plans.target,delta=m.events.length-r.events.length;
+ const winner=Object.entries(plans).filter(([k,p])=>p.events.length).sort((x,y)=>x[1].bytes/x[1].events.length-y[1].bytes/y[1].events.length);
+ const min=winner.length?winner[0][1].bytes/winner[0][1].events.length:0;
+ const names=winner.filter(([k,p])=>p.bytes/p.events.length===min).map(([k])=>method(k)).join(' ve ');
+ const conclusion=cap<192000?'Hiçbir tam kayıt sığmadı.':hits(r)<targets.length?'Tüm hedeflere yer açmak için en az '+kb(E.cost(a.filter(x=>targets.includes(x.id))))+' gerekir.':
+ delta?'İsteği karşılamak için '+delta+' kayıt daha az gönderiyoruz.':hits(m)<hits(r)?'Aynı sayıda kayıtla daha fazla hedef seçebiliyoruz.':'En yüksek kayıt sayısında istek de karşılanıyor.';
+ heading(conclusion,'Bu yorum seçtiğiniz '+kb(cap)+' bütçe ve '+letters(targets)+' hedefleri için geçerli. Farklı taleplerde sonuç değişebilir.');
+ $('stage').innerHTML='<div class="verdict">'+[['Max Records',m],['Target First',r]].map(([title,p])=>'<div><h3>'+title+'</h3><div class="amount">'+p.events.length+' kayıt · '+hits(p)+'/'+targets.length+' hedef</div><p>'+letters(sorted(p))+' &nbsp; / &nbsp; '+kb(p.bytes)+'</p></div>').join('')+'</div>'+
+ '<section class="panel pad space"><div class="row"><h2>Storage Savings</h2><span class="pill ok">'+pct(E.cost(a,true)-E.cost(a),E.cost(a,true))+' daha az</span></div>'+
+ line('Separate',kb(E.cost(a,true)),100,'#90a3c3')+line('Shared',kb(E.cost(a)),E.cost(a)/E.cost(a,true)*100,'#0d9078',220)+
+ '<p>Bütün alarm kayıtları için '+kb(E.cost(a,true)-E.cost(a))+' tekrar önlendi. Bu kazanç saklama biçiminden geliyor.</p></section>'+
+ explain((min?'<b>Kayıt başına en az veri</b> · '+names+' ('+kb(min)+'). ':'')+'Target First doğru harfleri önceden biliyor. '+(runs.off&&runs.on?pairVerdict():'RAG katkısını ölçmek için aynı istekle iki model yanıtı gerekir.'))+
+ '<div class="row space buttonrow">'+btn('qtest','RAG Off / On testi')+btn('csv',icon('down')+'Sonuçları indir')+btn('plan','Seçilen kayıtları incele','', 'data-key="target"')+'</div>';
+}
+function csvResults(){
+ csv('results',[['Dataset','Budget_B','Targets','Method','Selected','Records','Hits','Target_count','Payload_B','Bytes_per_record','Unique_seconds','Model','RAG','Response_ms','Input_source'],
+ ...Object.entries(plans).map(([k,p])=>[data.kind,cap,targets,method(k),sorted(p),p.events.length,hits(p),targets.length,p.bytes,p.events.length?p.bytes/p.events.length:'',E.cost(p.events)/(8*E.rate),runs[k]?.manual?'':runs[k]?.model||'',runs[k]?k:'',runs[k]?.elapsed??'',runs[k]?(runs[k].manual?'manual':'ollama'):'computed'])]);
+}
+function planDetail(k,p=plans[k]){
+ const count=p.events.length,sep=E.cost(p.events,true),list=sorted(p);
+ const ranking=runs[k]?.order||(['fifo','shared'].includes(k)?ids:k==='ml'?E.ids([...a].sort((x,y)=>y.score-x.score)):'');
+ dialog(method(k),'<p>'+methods[k][1]+'</p>'+(ranking?'<p>Öncelik sırası &nbsp; <b>'+[...ranking].join(' › ')+'</b></p>':'')+
+ (p.trace?.length?table(['Adım','Kural','Ek veri','Toplam'],p.trace.map(t=>[t.id,t.priority?'Öncelikli':'Diğer',kb(t.delta),kb(t.bytes)])):'')+
+ '<div class="message">'+badges(p)+'<h3>'+figures(p)+'</h3><p>Seçilenler · '+letters(list)+'<br>Eksik hedefler · '+letters([...targets].filter(id=>!list.includes(id)))+'</p></div>'+
+ table(['Metric','Value'],[['Separate Size',kb(sep)],['Saved Bytes',kb(sep-p.bytes)],['Payload',kb(p.bytes)],['Free Space',kb(cap-p.bytes)],['kB / Record',count?n(p.bytes/1000/count,2):'—'],['Unique Signal',time(E.cost(p.events)/(8*E.rate))]])+
+ '<p>ZIP dosyasında yalnızca bu seçimin ölçümleri, kayıt dizini ve alarm özeti yer alır. Bütçe sadece samples.bin dosyası için geçerlidir. Hiçbir veri ağa gönderilmez.</p>'+
+ btn('archive','Onayla ve ZIP indir','primary','id="download" '+(!count?'disabled':''))+'<p id="status"></p>');
+ const b=$('download'),out=$('status');
+ b.onclick=async()=>{
+   b.disabled=true;
+   try{const zip=await Archive.bundle(E,data,p,{method:method(k),budget_B:cap,targets,note,procedure:code,trace:p.trace||null,selection_order:E.ids(p.events),priority:ranking||null,model_response:runs[k]||null});
+   save('Vibra08_'+k+'_'+cap/1000+'kB.zip',zip,'application/zip');out.textContent=count+' kayıt kaynağıyla birebir eşleşti. ZIP hazır.';}
+   catch(err){out.textContent=err.message;}finally{b.disabled=false;}
+ };
+}
+function manual(chosen=sorted(plans.target)){
+ const pick=a.filter(e=>chosen.includes(e.id)),bytes=E.cost(pick);
+ dialog('Manual Selection','<p>Seçilecek harflere tıklayın. Ortak ölçümler bir kez sayılır.</p><div class="chips">'+[...ids].map(id=>btn('toggleManual',id,'chipbtn '+(chosen.includes(id)?'selected':''),'data-id="'+id+'"')).join('')+'</div><h3>'+kb(bytes)+' / '+kb(cap)+'</h3><p>'+(bytes>cap?'Bütçe aşıldı. En az bir kaydı çıkarın.':pick.length+' tam kayıt seçildi.')+'</p><button id="review" class="primary" '+(bytes>cap||!pick.length?'disabled':'')+'>İncele</button>');
+ $$('[data-do=toggleManual]').forEach(b=>b.onclick=()=>manual(chosen.includes(b.dataset.id)?chosen.replace(b.dataset.id,''):chosen+b.dataset.id));
+ $('review').onclick=()=>planDetail('manual',{events:pick,bytes,privateCopy:false});
+}
+function pairVerdict(){
+ if(!runs.on||!runs.off)return 'İki geçerli sıralama olmadan başarı farkı hesaplanamaz.';
+ const u=hits(plans.off),v=hits(plans.on);
+ return (runs.on.manual||runs.off.manual?'Elle girilmiş yanıt içeriyor. ':'')+'RAG Off '+u+'/'+targets.length+', RAG On '+v+'/'+targets.length+' hedef taşıdı. '+(u===v?'Bu örnekte hedef sayısı değişmedi.':'Bu örnekte '+Math.abs(v-u)+' hedef '+(v>u?'fazla':'az')+' taşındı.')+' Tek örnek genel başarıyı göstermez.';
+}
+function qtest(){
+ dialog('Qwen · RAG Off / On','<p>İki koşulda talep, alarmlar, model ve '+kb(cap)+' sınırı aynı kalır. Yalnızca <b>RAG On</b> girdisine ilgili kural metinlerini ekleriz.</p><div class="message">'+esc(note)+'</div>'+
+ '<div class="row"><select id="model" aria-label="Model"><option value="qwen3:1.7b">Qwen3 · 1.7B</option><option value="qwen3:0.6b">Qwen3 · 0.6B</option></select>'+btn('run','İki koşulu çalıştır','primary','id="run"')+'</div>'+
+ '<p>'+(local?'Yerel Ollama bağlantısı kullanılır. Yanıtlar yalnız bu oturumda tutulur.':'Çevrimdışı HTML açık. Belge araması ve kıyaslama burada çalışır. Canlı Qwen için paket içindeki Baslat.command dosyasını açın veya kendi modelinizin yanıtlarını aşağıya yapıştırın.')+'</p>'+
+ '<div class="pair space">'+['off','on'].map(k=>'<div class="panel pad"><h2>RAG '+(k==='off'?'Off':'On')+'</h2><div id="res'+k+'"></div><details><summary>Model girdisini aç</summary><pre id="prompt'+k+'">'+esc(E.prompt(data,cap,note,k==='on'))+'</pre>'+btn('copy','Girdiyi kopyala','ghost','data-key="'+k+'"')+'</details>'+
+ '<details><summary>Yanıtı elle gir</summary><p>Modelden gelen JSON metnini yapıştırın. Yalnızca geçerli ve tam sıralamalar kabul edilir.</p><textarea maxlength="2600" aria-label="Model yanıtı '+k+'" id="answer'+k+'"></textarea>'+btn('verify','Doğrula','ghost','data-key="'+k+'"')+'</details></div>').join('')+'</div>'+
+ '<div class="message" id="qresult"></div><div class="row">'+btn('go','Karşılaştırma grafiğini aç','primary','data-i="3"')+btn('choose','Talebi değiştir','link')+'</div>',true);
+ $('model').value=model;$('model').onchange=()=>{model=$('model').value;invalidate();recalc();refreshCurrent();showQ();};showQ();
+}
+function refreshCurrent(){
+ if(stage===3)bars();if(stage===4)results();
+}
+function showQ(){
+ if(!$('reson'))return;
+ $('run').disabled=!local||busy;$('model').disabled=busy;$('run').textContent=busy?'Yanıt bekleniyor…':'İki koşulu çalıştır';
+ $$('[data-do=verify]').forEach(b=>b.disabled=busy);
+ for(const k of ['off','on']){
+  const r=runs[k];
+  $('res'+k).innerHTML=r?'<p>'+esc(r.manual?'Manual JSON':r.model+' · '+n(r.elapsed/1000,2)+' s')+'</p><b>'+[...r.order].join(' › ')+'</b><p>'+esc(r.why)+'</p>'+badges(plans[k])+'<p>'+figures(plans[k])+'</p>':errors[k]?'<p class="error">'+esc(errors[k])+'</p>':'<p>Henüz yanıt yok.</p>';
+ }
+ $('qresult').textContent=pairVerdict();
+}
+function accept(k,raw,manual,elapsed=null){
+ delete runs[k];delete errors[k];
+ try{
+   const answer=E.parse(raw,a);runs[k]={...answer,model:manual?null:model,manual,elapsed,rule_ids:k==='on'?E.retrieve(note).map(x=>x[0]):[]};
+ }catch(e){errors[k]=e instanceof SyntaxError?'Geçerli bir JSON yanıtı bekleniyor.':e.message;}
+ recalc();refreshCurrent();showQ();
+}
+async function runBoth(){
+ if(!local||busy||!a.length)return;
+ invalidate();busy=true;recalc();refreshCurrent();showQ();const cycle=rev;
+ for(const k of ['off','on']){
+   const controller=new AbortController();activeQuery=controller;
+   const tm=setTimeout(()=>controller.abort(),62000),begin=performance.now();
+   try{
+     const req=await fetch('/rank',{method:'POST',headers:{'Content-Type':'application/json','X-Vibra':'local'},body:JSON.stringify({model,prompt:E.prompt(data,cap,note,k==='on')}),signal:controller.signal});
+     const result=await req.json();if(cycle!==rev)return;
+     if(!req.ok||!result.output)throw Error(result.error||'Model yanıtı yok.');
+     accept(k,result.output,false,Math.round(performance.now()-begin));
+   }catch(e){if(cycle!==rev)return;errors[k]=e.name==='AbortError'?'Süre doldu.':e.message;showQ();}
+   finally{clearTimeout(tm);}
+ }
+ if(cycle===rev){busy=false;activeQuery=null;showQ();refreshCurrent();}
+}
+function glossary(){
+ dialog('Terimler',[
+ ['Signal / Sample','Signal, titreşimin zaman içindeki değişimi. Sample, tek bir ölçüm. Bu örnekte saniyede 12.000 ölçüm var.'],
+ ['Alarm / Record','Alarm, incelenecek anı işaretler. Record, o anın 1 saniye öncesi ve 1 saniye sonrasına ait 24.000 ölçümdür. İki alarm aynı fiziksel olaya ait olabilir.'],
+ ['Shared Storage','İki kaydın aynı kanala ve örnek numarasına ait ölçümleri bir kez saklanır. Sayısal değerlerin aynı olması tek başına yeterli değildir.'],
+ ['Transfer Budget / Payload','Bu turda taşınabilecek ölçüm miktarı ve gerçekten seçilen miktar. 1 kB = 1.000 bayt. Dosya dizini dahil değildir.'],
+ ['FIFO · First In, First Out','Kayıtları en eskiden başlayarak ele alır. Bu deneyde sıradaki sığmazsa durur.'],
+ ['Records / Target Hits','Records taşınan tam kayıt sayısıdır. Target Hits, istenen kayıtların kaçının listede yer aldığını gösterir.'],
+ ['ML · Machine Learning','Bu deneyde Logistic Regression yapay titreşim pencerelerini sınıflandırır. RMS genel düzeyi, Crest Factor göreli tepeyi, Kurtosis uç değerleri özetler.'],
+ ['LLM · Large Language Model','Bu sürümde Qwen, Türkçe notu ve tabloyu okuyup alarm kimliklerini öncelik sırasına dizer. Uygulama sıraya göre sığanları alır, sığmayanı atlar.'],
+ ['RAG · Retrieval-Augmented Generation','Önce ilgili metni buluruz. Ardından dil modeline bu metni ve soruyu birlikte veririz. Buradaki kurallar eğitim amaçlıdır.'],
+ ['Target First','Hangi kayıtların istendiğini bilen kıyas yöntemidir. Dil modelinin başarısı olarak kullanılmaz.']
+ ].map(([t,v])=>'<h3>'+t+'</h3><p>'+v+'</p>').join(''));
+}
+function newPreset(i){closeDialog();task(i);go(2);}
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button');if(!b||b.disabled||!b.dataset.do)return;
+ const {do:action,id,key,i,v}=b.dataset;
+ const wasPlaying=!!frame;if(action!=='tour')stopTour();
+ switch(action){
+ case 'tour':if(tour){stopTour();break;}if(!a.length){$('scene').value='fixture';load();}seconds=0;tour=true;go(0);break;
+ case 'go':go(+i);break;
+ case 'back':go(stage-1);break;
+ case 'next':if(!a.length){$('scene').value='ml';load();}else if(stage===4){seconds=0;go(0);}else go(stage+1);break;
+ case 'reset':$('scene').value='fixture';load();break;
+ case 'close':closeDialog();break;
+ case 'terms':glossary();break;
+ case 'play':if(wasPlaying)pause();else startPlayer();break;
+ case 'event':eventDetails(id);break;
+ case 'raw':rawTable();break;
+ case 'at':rawTable(a.find(e=>e.id===id).k);break;
+ case 'fullcsv':rawCSV();break;
+ case 'partcsv':rawCSV(a.find(e=>e.id===id));break;
+ case 'eventcsv':csv('events',[['id','sample','time_s','first','end_exclusive','rms','ml_score'],...a.map(e=>[e.id,e.k,e.t,e.lo,e.hi,e.rms,e.score])]);break;
+ case 'prevRows':case 'moreRows':$('ix').value=+$('ix').value+(action==='prevRows'?-7:7);refreshSamples();break;
+ case 'replay':tapes();break;
+ case 'choose':choose();break;
+ case 'preset':newPreset(+i);break;
+ case 'mark':b.setAttribute('aria-pressed',String(b.classList.toggle('selected')));break;
+ case 'useCustom':{
+   const txt=$('custom').value.trim(),sel=$$('#customIDs .selected').map(el=>el.dataset.id).join('');
+   if(!txt||!sel){let warn=$('warn');if(!warn){warn=document.createElement('p');warn.id='warn';warn.className='error';$('db').appendChild(warn);}warn.textContent='Talep yazın ve en az bir hedef seçin.';break;}
+   invalidate();note=txt;targets=sel;code='Custom';go(2);break;
+ }
+ case 'budget':budget(+v*1000);break;
+ case 'metric':metric=key;bars();break;
+ case 'plan':planDetail(key);break;
+ case 'manual':manual();break;
+ case 'csv':csvResults();break;
+ case 'qtest':qtest();break;
+ case 'run':runBoth();break;
+ case 'verify':accept(key,$('answer'+key).value,true);break;
+ case 'copy':{const p=$('prompt'+key);try{await navigator.clipboard.writeText(p.textContent);b.textContent='Kopyalandı';}catch{window.getSelection().selectAllChildren(p);b.textContent='Seçildi · Kopyalayın';}}break;
+ }
+});
+$('scene').onchange=()=>{stopTour();load();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopTour();pause();}});
+document.addEventListener('keydown',e=>{
+ if($('modal').open||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key==='Escape'){stopTour();pause();}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stopTour();go(stage+(e.key==='ArrowRight'?1:-1));}
+});
+load();
+</script>
+</body></html>
