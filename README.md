@@ -1,52 +1,152 @@
-# SENG491
-Graduation Project 
-# Event-Triggered Vibration Record Retention and Prioritized Data Transmission for Industrial Condition Monitoring
+<div align="center">
 
-This running skeleton connects a command-line operator, a synthetic vibration recording, a SQLite queue, a zero-loss local receiver and a JSON export. One scheduled event passes through the complete path. The experiment runs offline on one workstation.
+# Vibra08
 
-## Installation
+**Which vibration records should leave the machine first?**
 
-Use Python 3.11 or later with its standard sqlite3 module. No package download, service, secret or dataset account is needed. Extract the ZIP, open the Group08_Skeleton folder in a terminal, then check Python and SQLite:
+![Project status](https://img.shields.io/badge/status-working_MVP-0F766E?style=flat-square)
+![Standalone demo](https://img.shields.io/badge/demo-offline-1646DA?style=flat-square)
+![Optional local model](https://img.shields.io/badge/local_Qwen-optional-7253BD?style=flat-square)
+![University project](https://img.shields.io/badge/SENG_491%E2%80%93492-Group_08-334155?style=flat-square)
 
-```sh
-python3 --version
-python3 -c "import sqlite3; print(sqlite3.sqlite_version)"
+[Run the demo](#run-the-demo) · [Compare results](#compare-results) · [How it works](#how-it-works) · [Local Qwen](#local-qwen) · [Project files](#project-files)
+
+</div>
+
+---
+
+**Eight alarms. One 576 kB limit. Two records the maintenance team needs.**
+
+A machine changes load 7.4 seconds into a recording. The engineer wants the first alarm in the run and the first alarm after the change. In the sample data, those are **A** at 1.00 s and **G** at 7.75 s.
+
+Maximizing the record count fits five waveforms and misses both targets. Vibra08’s **Rule + Cost** method keeps A and G, then fits two more complete waveforms by reusing samples they share. The four records take **552 kB**.
+
+## Run the demo
+
+Download or clone the project, then open [Vibra08_MVP.html](MVP/Vibra08_MVP.html) **locally** in Chrome or Safari. The standalone demo runs offline without a server, package installation or model.
+
+1. Keep **S542 · Fixed Alarms** selected. Click **Sunumu oynat** for a guided tour, or go straight to **Comparison**.
+2. Choose **576 kB** and open **Rule + Cost**. Follow the selection order **A → G → F → E**.
+3. Drop the budget to **384 kB**. Both requested records still fit. At **192 kB**, only A remains.
+4. Use **Onayla ve ZIP indir** to download the selected waveforms. **Deneyi sıfırla** restores the original experiment.
+
+The interface uses Turkish instructions and English metric names. A [Turkish walkthrough](MVP/BASLA.md) covers all five screens.
+
+## Compare results
+
+The [S542 benchmark](MVP/Ornek_veri/S542_sonuclar.csv) uses the same eight synthetic alarms, the same **YG-2** maintenance request and the same **576 kB** budget for every method.
+
+| Method | Selected alarms | Complete records | Target hits | Payload |
+| :--- | :--- | ---: | ---: | ---: |
+| Separate FIFO | A B C | 3 | 1/2 | 576 kB |
+| Shared FIFO | A B C D | 4 | 1/2 | 504 kB |
+| **Rule + Cost** | **A G F E** | **4** | **2/2** | **552 kB** |
+| Max Records | B C D E F | 5 | 0/2 | 576 kB |
+| Target First¹ | A E F G | 4 | 2/2 | 552 kB |
+
+Both FIFO methods take alarms in time order and stop at the first record that exceeds the remaining budget. Sharing lets FIFO add D. Changing the selection order lets Rule + Cost reach G.
+
+¹ Target First is an exhaustive reference that knows the requested IDs in advance. Rule + Cost derives them from the procedure and timestamps. These results describe one synthetic example. They do not measure Qwen accuracy or field performance.
+
+## How it works
+
+```mermaid
+flowchart TD
+    S["12 kHz vibration signal"] --> W["Two-second alarm records"]
+    W --> B["Merge overlapping sample ranges"]
+    R["Maintenance request"] --> P["Preset time rule"]
+    R --> Q["Optional local Qwen ranking"]
+    D["Retrieved procedures"] -.-> Q
+    P --> C{"Choose complete records within budget"}
+    Q --> C
+    B --> C
+    C --> V["Operator review"]
+    V --> Z["Verified ZIP export"]
+    classDef source fill:#eaf0ff,stroke:#4264c7,color:#142f6b
+    classDef action fill:#dbf6ee,stroke:#168069,color:#104638
+    class S,R,D source
+    class C,Z action
 ```
 
-## Run the demonstration
+Each alarm points to one second before the trigger and one second after it. At 12,000 samples per second and 8 bytes per sample, a complete record costs **192 kB** on its own. Overlapping records keep separate alarm IDs while sharing the underlying measurements.
 
-```sh
-python3 -m vibrec validate --config examples/demo.json
-python3 -m vibrec run --config examples/demo.json --pause-before-link
-python3 -m vibrec resume --run-id demo-01
-python3 -m vibrec export --run-id demo-01
+### Why F costs only 72 kB
+
+G covers **6.75–8.75 s**. F covers **6.00–8.00 s**. Once G is in the export, F adds only the first 0.75 seconds of its waveform. That is **0.75 × 12,000 × 8 = 72,000 bytes**.
+
+| Selection step | New samples needed | Added cost | Running total |
+| :--- | :--- | ---: | ---: |
+| A · first alarm | 0.00–2.00 s | 192 kB | 192 kB |
+| G · first after load change | 6.75–8.75 s | 192 kB | 384 kB |
+| F · overlaps G | 6.00–6.75 s | 72 kB | 456 kB |
+| E · overlaps F | 5.00–6.00 s | 96 kB | **552 kB** |
+
+At each step, **Rule + Cost** considers only complete records that fit. It prioritizes the requested alarms, then the lowest additional byte cost, then the earliest trigger. It recalculates those costs after every selection.
+
+> **Storage and export answer different questions.** Sharing samples across *all eight* alarms reduces storage from 1,536 to 1,032 kB, a 32.8% saving. The 576 kB limit applies to the selected waveform bytes in `samples.bin`. ZIP headers, metadata and network traffic are excluded. Here, 1 kB equals 1,000 bytes.
+
+## Local Qwen
+
+The default demo uses preset rules. For free-text requests, the optional Python bridge lets you test whether retrieving local procedure text helps Qwen rank the alarms.
+
+<details>
+<summary><strong>Run the same request with RAG off and on</strong></summary>
+
+Start Ollama and run these commands from the project root with Python 3 installed. The first model download requires internet access.
+
+```bash
+ollama pull qwen3:1.7b
+python3 MVP/qwen.py
 ```
 
-The first command checks the fixture against its SHA-256 manifest. The second command commits the event and stops with a queued record. The third reopens the database in a fresh process, delivers four 64-byte units, reassembles the record and checks its digest. The last writes `runs/demo-01/receipt.json`. Read `ack`, `sha256`, `receiver_sha256` and `unique_bytes` to verify the result. A successful receipt has `ack: true`, 256 unique bytes and equal sender and receiver digests.
+For the smaller model, use `ollama pull qwen3:0.6b` and select that model in the interface.
 
-Omit `--pause-before-link` to complete the run in one command. A duplicate run ID exits with status 2 and preserves the existing record. Use a fresh directory to repeat the demo. Append `--workspace another-run` to each of the run, resume and export commands to keep their outputs together. Validation does not create a workspace. Resuming a completed run leaves the result unchanged.
+1. In the page opened by the bridge, go to **RAG**. Keep the default **YG-2** request and click **Qwen testini aç**.
+2. Click **İki koşulu çalıştır**. **RAG Off** omits the procedure text. **RAG On** adds locally retrieved passages.
+3. Compare **Target Hits** for valid rankings. An empty or invalid ranking is reported separately. Stop the bridge with **Ctrl+C**.
 
-## What the fixture demonstrates
+Qwen proposes an order. The application checks that every alarm appears exactly once and enforces the byte limit. The evaluation targets stay out of the prompt.
 
-The source contains 96 synthetic samples at 128 Hz. A scheduled trigger at index 40 retains 16 samples on each side. The end index is exclusive, so the captured interval [24, 56) has 32 samples. Little-endian binary64 serialization uses 256 bytes. The input is a deterministic integration fixture. Research performance, model accuracy, CWRU generalization and comparative policy results require the full system in the SDD.
+</details>
 
-The executable slice implements one CSV source, one scheduled trigger, sufficient storage, a local zero-loss link and one JSON result. Trained models, MAT import, full eviction logic, stochastic loss and comparative experiments belong to the subsequent implementation.
+## Project files
 
-## Verify
+| Explore | Files |
+| :--- | :--- |
+| Requirements and design | [SRS v2.0](docs/Group08_SRS_v2.0.pdf) · [SDD v2.0](docs/Group08_SDD_v2.0.pdf) · [Requirements matrix](docs/Requirements.csv) |
+| Reproduce the example | [Raw signal](MVP/Ornek_veri/S542_ham.csv) · [Alarm times](MVP/Ornek_veri/S542_alarmlar.csv) · [Results](MVP/Ornek_veri/S542_sonuclar.csv) |
+| Inspect the implementation | [Selection engine](MVP/src/engine.js) · [Archive writer](MVP/src/archive.js) · [User interface](MVP/src/ui.js) · [Qwen bridge](MVP/qwen.py) |
 
-```sh
-python3 -m unittest discover -s tests -v
+<details>
+<summary><strong>Build and test the MVP</strong></summary>
+
+From the project root, use Python 3 and a current Node.js release.
+
+```bash
+cd MVP
+python3 build.py
+node tests/test.js
+node tests/rule.js
+python3 tests/bridge.py
 ```
 
-The tests cover a fresh-process resume, idempotent delivery, duplicate run protection, rollback on corruption, invalid input and agreement between the captured payload and the source slice.
+The build combines the source files into one HTML file. The rule tests check **520 plans** across two signals, four requests and 65 budgets. The bridge test uses simulated Ollama responses. For browser interaction checks, install `jsdom` and run `node tests/ui.cjs` from the same directory.
 
-## Files
+The fixed S542 alarms make the comparison reproducible. To try the logistic regression detector on 512-sample windows, switch **Dataset** to **ML · Impulse Signal** or **ML · Normal Signal**.
 
-- `vibrec/inputs.py` validates the configuration, manifest and sample stream.
-- `vibrec/store.py` stores the capture in SQLite and verifies a reconstructed payload on receipt.
-- `vibrec/__main__.py` exposes the four commands and exports the receipt.
-- `vibrec/schema.sql` contains the five tables used by this slice.
-- `examples/` supplies the source, metadata and configuration.
-- `evidence/` contains the recorded terminal output and the actual run receipt.
+Before export, the application reconstructs each selected waveform and compares its bytes with the source. The ZIP contains `samples.bin`, `events.json`, `alarmlar.csv` and `OKU.txt`. The MVP saves the archive locally and performs no remote transfer.
 
-Group 08: Halil ALAN, Ramazan BAĞIŞ, Muhammet Taha YILDIRIM, Orkun Yiğit TEKİN. Academic advisor: Asst. Prof. Dr. Niayesh GHARAEI.
+</details>
+
+---
+
+<div align="center">
+
+**Çankaya University · Department of Software Engineering**  
+SENG 491–492 Graduation Project · Group 08
+
+Halil Alan · Ramazan Bağış · Muhammet Taha Yıldırım · Orkun Yiğit Tekin
+
+**Academic advisor** · Asst. Prof. Dr. Niayesh Gharaei
+
+</div>
